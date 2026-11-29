@@ -5,6 +5,7 @@
   let selectedAction=null;
   let repeatAction=false;
   let lastPlayerTap=0;
+  let lastOppFoulTap=0;
   let renderedRoster='';
   const actionNames={
     '1M':'+1','2M':'+2','3M':'+3',
@@ -78,6 +79,43 @@
     // in campo mostriamo iniziale + cognome per liberare spazio.
     return parts.slice(0,-1).map(part=>part.charAt(0)+'.').join('')+' '+parts[parts.length-1];
   }
+  function refreshLiveCounters(){
+    if(!S)return;
+    [['us','#teamFouls'],['opp','#oppFouls']].forEach(([side,selector])=>{
+      const badge=document.querySelector(selector);
+      if(!badge)return;
+      const fouls=teamFouls(side);
+      const label='F Q'+S.period+': '+fouls;
+      if(badge.textContent!==label)badge.textContent=label;
+      badge.classList.toggle('v3Bonus',fouls>=4);
+      badge.setAttribute('aria-label',(side==='us'?'ASM70':'Avversari')+': '+fouls+' falli di squadra nel quarto '+S.period);
+    });
+    const totals=new Map(S.players.map(p=>[String(p.id),{fouls:0,points:0}]));
+    for(const event of S.events){
+      if((event.side||'us')!=='us'||event.playerId==null)continue;
+      const total=totals.get(String(event.playerId));
+      if(!total)continue;
+      if(event.type==='FOUL')total.fouls++;
+      if(event.type==='1M')total.points++;
+      if(event.type==='2M')total.points+=2;
+      if(event.type==='3M')total.points+=3;
+    }
+    rosterGrid.querySelectorAll('[data-v3-pid]').forEach(button=>{
+      const total=totals.get(button.dataset.v3Pid)||{fouls:0,points:0};
+      const foulBadge=button.querySelector('.v3PlayerFouls');
+      const ptsBadge=button.querySelector('.v3PlayerPts');
+      if(foulBadge){
+        const label='F '+total.fouls+'/5';
+        if(foulBadge.textContent!==label)foulBadge.textContent=label;
+        foulBadge.classList.toggle('warn',total.fouls===4);
+        foulBadge.classList.toggle('out',total.fouls>=5);
+      }
+      if(ptsBadge){
+        const label='PT '+total.points;
+        if(ptsBadge.textContent!==label)ptsBadge.textContent=label;
+      }
+    });
+  }
   // Non ricreare le tessere ogni secondo quando si aggiorna il cronometro.
   // Così il dito trova sempre lo stesso giocatore nello stesso punto.
   renderPlayers=function(){
@@ -91,7 +129,8 @@
     rosterGrid.style.setProperty('--v3-rows',Math.max(1,Math.ceil(n/cols)));
     rosterGrid.innerHTML=n?S.players.map(p=>
       '<button type="button" class="v3Player" data-v3-pid="'+esc(p.id)+'" title="'+esc(p.name)+'" aria-label="Registra azione per '+esc(p.name)+' maglia '+esc(p.num)+'">'+
-      '<strong class="v3Num">#'+esc(p.num)+'</strong><span class="v3Name">'+esc(shortPlayerName(p))+'</span></button>'
+      '<span class="v3PlayerMain"><strong class="v3Num">#'+esc(p.num)+'</strong><span class="v3Name">'+esc(shortPlayerName(p))+'</span></span>'+
+      '<span class="v3PlayerMeta"><span class="v3PlayerFouls">F 0/5</span><span class="v3PlayerPts">PT 0</span></span></button>'
     ).join(''):'<div class="v3NoPlayers">Nessun giocatore convocato</div>';
   };
   renderOpponents=function(){};
@@ -137,6 +176,20 @@
     button.addEventListener('click',()=>chooseAction(button.dataset.qact));
   });
   document.querySelector('#quickMore').addEventListener('click',()=>chooseAction('BLK'));
+  const opponentFoulButton=document.querySelector('#v3OppFoul');
+  if(opponentFoulButton)opponentFoulButton.addEventListener('click',()=>{
+    if(!S)return toast('Avvia prima una partita');
+    const now=performance.now();
+    if(now-lastOppFoulTap<250)return;
+    lastOppFoulTap=now;
+    S.events.push({id:uid(),side:'opp',playerId:null,type:'FOUL',
+      label:'Fallo avversari · numero non rilevato',period:S.period,clock:S.clock,
+      at:new Date().toISOString()});
+    save();
+    renderAll();
+    toast('Fallo avversari Q'+S.period+': '+teamFouls('opp'));
+    if(navigator.vibrate)navigator.vibrate(16);
+  });
   repeatButton.addEventListener('click',()=>{
     repeatAction=!repeatAction;
     refreshCapture();
@@ -189,6 +242,7 @@
   const originalRenderAll=renderAll;
   renderAll=function(){
     originalRenderAll();
+    refreshLiveCounters();
     refreshCapture();
     refreshLastEvent();
   };

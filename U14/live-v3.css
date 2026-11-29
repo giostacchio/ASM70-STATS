@@ -8,6 +8,9 @@ html.v3Playing,body.v3Playing{height:100%;overflow:hidden;overscroll-behavior:no
 .v3Game .teamBox>div{min-width:0}
 .v3Game .teamName{display:block;font-size:9px;max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .v3Game .score{font-size:27px;line-height:1.1}
+.v3Game .v3TeamFoul{margin-top:1px;font-size:10px;line-height:1.25;font-weight:900;color:#ffc3c3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.v3Game .v3TeamFoul.opp{color:#b8d5ff}
+.v3Game .v3TeamFoul.v3Bonus{color:#ffcf65}
 .v3Game .scoreCenter{gap:3px;padding:3px 4px;border-radius:9px}
 .v3Game .period{height:34px;min-width:33px;font-size:11px;border-radius:7px}
 .v3Game .clock{min-width:61px;font-size:19px}
@@ -39,18 +42,25 @@ html.v3Playing,body.v3Playing{height:100%;overflow:hidden;overscroll-behavior:no
 .v3RosterHead strong{font-size:10px;letter-spacing:.3px}
 .v3RosterHead span{min-width:0;font-size:10px;font-weight:900;color:#ffd29c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v3RosterGrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--v3-cols,3),minmax(0,1fr));grid-template-rows:repeat(var(--v3-rows,5),minmax(0,1fr));gap:3px;padding:0 4px 4px;overflow:hidden}
-.v3Player{display:flex;align-items:center;justify-content:flex-start;gap:3px;min-width:0;min-height:0;height:100%;border:1px solid #41516a;border-radius:8px;background:#1a293d;color:#fff;padding:1px 4px;touch-action:manipulation;text-align:left}
+.v3Player{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:2px;min-width:0;min-height:0;height:100%;border:1px solid #41516a;border-radius:8px;background:#1a293d;color:#fff;padding:3px 4px;touch-action:manipulation;text-align:left}
 .v3Player:active{background:#304f74;transform:scale(.985)}
 .v3Player:focus-visible,.v3Game button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.v3PlayerMain{display:flex;align-items:center;gap:3px;min-width:0}
 .v3Player .v3Num{flex:none;min-width:29px;font-size:clamp(17px,5vw,24px);font-weight:1000;color:#ffb574;text-align:center;line-height:1}
 .v3Player .v3Name{min-width:0;font-size:clamp(10px,2.5vw,12px);font-weight:850;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3PlayerMeta{display:flex;align-items:center;justify-content:space-between;gap:2px;width:100%;font-size:10px;line-height:1.2;font-weight:950;font-variant-numeric:tabular-nums}
+.v3PlayerFouls{padding:2px 4px;border-radius:5px;background:#2f3442;color:#d6deeb;white-space:nowrap}
+.v3PlayerFouls.warn{background:#67430e;color:#ffe3a1}
+.v3PlayerFouls.out{background:#822028;color:#fff}
+.v3PlayerPts{color:#ffd6a0;white-space:nowrap}
 .v3Player.v3Flash{background:#116a4b;border-color:#37eda4}
 .v3RosterGrid .v3NoPlayers{grid-column:1/-1;display:grid;place-items:center;font-size:13px;color:#aabbd0}
 .v3Game .topbar .opponentQuickPanel{height:43px;min-height:43px;display:flex;align-items:center;gap:5px;margin:0;padding:3px 7px;border-radius:0;border-left:0;border-right:0;border-bottom:0;box-shadow:none;background:#101f35}
 .v3Game .opponentQuickHead{flex:1;min-width:0;display:block;margin:0}
 .v3Game .opponentQuickHead strong{font-size:11px;line-height:1.15;display:block;color:#8eb8ff}
-.v3Game .opponentQuickActions{flex:0 0 auto;display:grid;grid-template-columns:repeat(3,51px);gap:4px}
+.v3Game .opponentQuickActions{flex:0 0 auto;display:grid;grid-template-columns:repeat(4,51px);gap:4px}
 .v3Game .opponentQuickActions button{height:35px;min-height:35px;border-radius:8px;font-size:19px;padding:0;touch-action:manipulation}
+.v3Game #v3OppFoul{font-size:11px;background:#762229;border-color:#a9434c;color:#fff}
 .v3Game .quickHistory{display:none}
 .v3Game.v3Review .content{overflow-y:auto;overscroll-behavior:contain}
 .v3Game.v3Review #tabHistory,.v3Game.v3Review #tabStats{height:auto;min-height:100%}
@@ -79,7 +89,7 @@ html.v3Playing,body.v3Playing{height:100%;overflow:hidden;overscroll-behavior:no
   .v3Game .v3MainPanel .foulBadge{font-size:8px}
   .v3Player{padding:1px 3px;gap:3px}
   .v3Player .v3Num{min-width:25px}
-  .v3Game .opponentQuickActions{grid-template-columns:repeat(3,45px)}
+  .v3Game .opponentQuickActions{grid-template-columns:repeat(4,45px)}
 }
 @media(orientation:landscape) and (max-height:520px){
   .v3Game .simpleCapture .quickActions{height:90px;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}

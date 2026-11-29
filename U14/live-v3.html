@@ -8,12 +8,12 @@
 <title>ASM70 · Live Stats V3 · Turbo</title>
 <link rel="stylesheet" href="./live.css">
 <link rel="stylesheet" href="./live-v2.css?v=20261102-cloud-1">
-<link rel="stylesheet" href="./live-v3.css?v=20261126-mobile-3">
+<link rel="stylesheet" href="./live-v3.css?v=20261129-fouls-1">
 </head>
 <body>
 <div id="setupView" class="setup">
   <div class="setupCard">
-    <div class="setupHead"><h1>ASM70 · Live Stats V3.2</h1><p>Modalità Turbo per smartphone: azioni e giocatori nella stessa schermata, senza scorrimento durante la partita.</p><p><a class="v3LegacyLink" href="./live.html">Torna alla V2</a></p></div>
+    <div class="setupHead"><h1>ASM70 · Live Stats V3.3</h1><p>Modalità Turbo per smartphone: azioni e giocatori nella stessa schermata, senza scorrimento durante la partita.</p><p><a class="v3LegacyLink" href="./live.html">Torna alla V2</a></p></div>
     <div class="setupBody">
       <div class="formgrid">
         <div class="field full"><label>Partita dal calendario U14</label><select id="gameSelect"><option value="">Partita manuale</option></select></div>
@@ -70,21 +70,22 @@
 <div id="gameView" class="app v3Game hidden">
   <div class="topbar">
     <div class="scorebar">
-      <div class="teamBox"><div><div id="teamNameTop" class="teamName">ASM70</div><div id="ourScore" class="score homeScore">0</div></div></div>
+      <div class="teamBox"><div><div id="teamNameTop" class="teamName">ASM70</div><div id="ourScore" class="score homeScore">0</div><div id="teamFouls" class="v3TeamFoul">F Q1: 0</div></div></div>
       <div class="scoreCenter"><button id="periodBtn" class="period">Q1</button><div id="clock" class="clock">10:00</div><button id="clockBtn" class="clockBtn">▶</button></div>
-      <div class="teamBox away"><div style="text-align:right"><div id="oppNameTop" class="teamName">AVVERSARI</div><div id="oppScore" class="score oppScoreColor">0</div></div></div>
+      <div class="teamBox away"><div style="text-align:right"><div id="oppNameTop" class="teamName">AVVERSARI</div><div id="oppScore" class="score oppScoreColor">0</div><div id="oppFouls" class="v3TeamFoul opp">F Q1: 0</div></div></div>
     </div>
     <div class="v3Toolbar">
       <button id="v3RepeatToggle" type="button" aria-pressed="false">RIPETI: NO</button>
       <span id="v3LastLabel" role="status" aria-live="polite">Pronto per registrare</span>
       <button id="v3MenuToggle" type="button" aria-expanded="false" aria-controls="v3Menu">☰ MENU</button>
     </div>
-    <div class="panel opponentQuickPanel" role="group" aria-label="Assegna punti agli avversari">
+    <div class="panel opponentQuickPanel" role="group" aria-label="Registra punti e falli avversari">
       <div class="opponentQuickHead"><strong>AVVERSARI</strong></div>
       <div class="opponentQuickActions">
         <button type="button" data-opp-unknown="1" aria-label="Assegna 1 punto agli avversari">+1</button>
         <button type="button" data-opp-unknown="2" aria-label="Assegna 2 punti agli avversari">+2</button>
         <button type="button" data-opp-unknown="3" aria-label="Assegna 3 punti agli avversari">+3</button>
+        <button type="button" id="v3OppFoul" aria-label="Registra fallo degli avversari">FALLO</button>
       </div>
     </div>
     <div class="cloudInlineBar"><span id="cloudGameStatus" class="cloudBadge">Solo locale · accedi per salvare online</span></div>
@@ -94,7 +95,7 @@
   <main class="content">
     <section id="tabLive">
       <div class="panel v3MainPanel">
-        <div class="panelHead"><div class="panelTitle">ASM70 V3.2 · AZIONE</div><div class="courtHead"><span id="teamFouls" class="foulBadge">Falli ASM70 Q1: 0</span><button id="quickUndo" class="miniBtn">↶ Annulla</button></div></div>
+        <div class="panelHead"><div class="panelTitle">ASM70 V3.3 · AZIONE</div><div class="courtHead"><button id="quickUndo" class="miniBtn">↶ Annulla</button></div></div>
         <div id="quickCapture" class="quickCapture simpleCapture">
           <div class="quickCaptureHead">
             <div><b id="quickTitle">Tocca l'azione ASM70</b><span id="quickHint">Poi il giocatore già visibile nella griglia.</span></div>
@@ -120,7 +121,6 @@
           <div class="v3RosterHead"><strong>MAGLIE ASM70</strong><span id="v3ActionLabel">Scegli prima un'azione</span></div>
           <div id="v3RosterGrid" class="v3RosterGrid" role="group" aria-label="Giocatori ASM70, selezione senza finestre"></div>
         </div>
-        <span id="oppFouls" class="hidden"></span>
         <button id="addOppInGame" class="hidden" type="button" tabindex="-1">+ numero avversario</button>
       </div>
 
@@ -176,7 +176,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script src="./live-v2.js?v=20261117-pdf-1"></script>
-<script src="./live-v3-quick.js?v=20261126-mobile-3"></script>
+<script src="./live-v3-quick.js?v=20261129-fouls-1"></script>
 <script src="./live-cloud.js?v=20261107-cloud-2"></script>
 <script>
 if('serviceWorker' in navigator){
