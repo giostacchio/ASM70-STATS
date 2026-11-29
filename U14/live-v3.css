@@ -62,10 +62,21 @@ html.v3Playing,body.v3Playing{height:100%;overflow:hidden;overscroll-behavior:no
 .v3Game .opponentQuickActions button{height:35px;min-height:35px;border-radius:8px;font-size:19px;padding:0;touch-action:manipulation}
 .v3Game #v3OppFoul{font-size:11px;background:#762229;border-color:#a9434c;color:#fff}
 .v3Game .quickHistory{display:none}
+.v3Game .historyHead,.v3Game .event{grid-template-columns:76px 115px 42px minmax(105px,1fr) 55px 65px;gap:6px}
+.v3Game .historyHead span:last-child{text-align:center}
+.v3Game .event .v3EventDelete{width:100%;min-width:0;min-height:34px;padding:3px 5px;border:1px solid #a6424e;border-radius:7px;background:#63232d;color:#ffedf0;font-size:10px;font-weight:900;touch-action:manipulation}
+.v3Game .event .v3EventDelete:active{background:#963541}
+.v3Game .event .elabel{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .v3Game.v3Review .content{overflow-y:auto;overscroll-behavior:contain}
 .v3Game.v3Review #tabHistory,.v3Game.v3Review #tabStats{height:auto;min-height:100%}
 .v3Game.v3Review .statsWrap{overflow-x:auto}
 @media(max-width:520px){
+  .v3Game .historyHead,.v3Game .event{grid-template-columns:51px minmax(0,0.8fr) 28px minmax(0,1.5fr) 37px 55px;gap:3px}
+  .v3Game .historyHead{padding:7px 4px;font-size:7px}
+  .v3Game .event{padding:5px 4px;font-size:9px}
+  .v3Game .event .enum{width:auto}
+  .v3Game .event .eventScore{font-size:11px}
+  .v3Game .event .v3EventDelete{min-height:36px;padding:3px 1px;font-size:9px}
   .v3Game .simpleCapture .quickActions{height:clamp(142px,22dvh,178px)}
   .v3RosterGrid{gap:2px}
   .v3Player .v3Num{min-width:25px;font-size:clamp(16px,4.6vw,21px)}

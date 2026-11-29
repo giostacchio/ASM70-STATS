@@ -19,6 +19,7 @@
   const repeatButton=document.querySelector('#v3RepeatToggle');
   const menu=document.querySelector('#v3Menu');
   const menuToggle=document.querySelector('#v3MenuToggle');
+  const eventList=document.querySelector('#eventList');
 
   // Compatibilità con vecchi HTML rimasti nella cache del telefono:
   // sposta comunque i punti avversari sopra le azioni, anche senza nuovo markup.
@@ -189,6 +190,87 @@
     renderAll();
     toast('Fallo avversari Q'+S.period+': '+teamFouls('opp'));
     if(navigator.vibrate)navigator.vibrate(16);
+  });
+
+  // Cronologia V3: ogni riga ha un proprio comando di eliminazione.
+  // I totali vengono sempre ricalcolati dagli eventi rimasti, anche per
+  // canestri e falli cancellati nel mezzo della partita.
+  let renderedHistoryState=null;
+  let renderedHistorySignature='';
+  renderEvents=function(){
+    if(!S||document.querySelector('#tabHistory').classList.contains('hidden'))return;
+    const signature=S.events.map((e,i)=>String(e.id??'legacy_'+i)).join('|');
+    if(renderedHistoryState===S&&renderedHistorySignature===signature)return;
+    renderedHistoryState=S;
+    renderedHistorySignature=signature;
+    if(!S.events.length){
+      eventList.innerHTML='<div class="empty">Nessun evento. Ogni nuova azione apparirà qui e potrà essere eliminata singolarmente.</div>';
+      return;
+    }
+    const labels=Object.fromEntries(actionDefs.map(item=>[item[0],item[1]]));
+    eventList.innerHTML=historyRows().reverse().map((e,reverseIndex)=>{
+      const side=sideOf(e),p=e.playerId?findPlayer(side,e.playerId):null;
+      const team=side==='us'?S.team:S.opponent;
+      const action=labels[e.type]||e.label||e.type;
+      const eventIndex=S.events.length-1-reverseIndex;
+      const number=p?'#'+esc(p.num):'—';
+      return '<div class="event '+(side==='opp'?'oppEvent':'usEvent')+'">'+
+        '<div class="etime">Q'+esc(e.period)+' '+fmt(e.clock)+'</div>'+
+        '<div class="eventTeam" title="'+esc(team)+'">'+esc(team)+'</div>'+
+        '<div class="enum">'+number+'</div>'+
+        '<div class="elabel" title="'+esc((p?.name?p.name+' · ':'')+action)+'">'+
+          (p?.name?esc(p.name)+' · ':'')+esc(action)+'</div>'+
+        '<div class="eventScore">'+e.scoreUs+'-'+e.scoreOpp+'</div>'+
+        '<button type="button" class="v3EventDelete" data-v3-event-index="'+eventIndex+'" data-v3-event-id="'+esc(e.id??'')+'" '+
+          'aria-label="Elimina evento Q'+esc(e.period)+' '+fmt(e.clock)+' '+esc(team)+' '+esc(action)+'">Elimina</button></div>';
+    }).join('');
+  };
+
+  function swapCourtForEvent(court,event){
+    if(event.type!=='SUB'||sideOf(event)!=='us'||!event.otherPlayerId)return;
+    const a=String(event.playerId),b=String(event.otherPlayerId);
+    if(!court.has(a)||!court.has(b))return;
+    const old=court.get(a);
+    court.set(a,court.get(b));
+    court.set(b,old);
+  }
+  function removeSelectedEvent(index,expectedId){
+    const event=S?.events?.[index];
+    if(!event||String(event.id??'')!==expectedId){
+      toast('La cronologia è cambiata: riapri la riga');
+      renderedHistorySignature='';
+      renderEvents();
+      return;
+    }
+    const side=sideOf(event);
+    const p=event.playerId?findPlayer(side,event.playerId):null;
+    const team=side==='us'?S.team:S.opponent;
+    const action=event.label||actionNames[event.type]||event.type;
+    const description='Q'+event.period+' · '+fmt(event.clock)+' · '+team+
+      (p?' · #'+p.num+' '+p.name:'')+' · '+action;
+    if(!confirm('Eliminare SOLO questo evento?\n\n'+description+
+      '\n\nLe altre righe rimarranno. Punteggio, falli e statistiche saranno ricalcolati.'))return;
+
+    // I cambi presenti in vecchie partite V2 modificano anche il quintetto.
+    // Ricava la situazione iniziale e riapplica i cambi sopravvissuti.
+    let initialCourt=null;
+    if(event.type==='SUB'){
+      initialCourt=new Map(S.players.map(player=>[String(player.id),!!player.onCourt]));
+      for(let i=S.events.length-1;i>=0;i--)swapCourtForEvent(initialCourt,S.events[i]);
+    }
+    S.events.splice(index,1);
+    if(initialCourt){
+      S.events.forEach(e=>swapCourtForEvent(initialCourt,e));
+      S.players.forEach(player=>{player.onCourt=initialCourt.get(String(player.id))??player.onCourt});
+    }
+    save();
+    renderAll();
+    toast('Riga eliminata · statistiche aggiornate');
+  }
+  eventList.addEventListener('click',event=>{
+    const button=event.target.closest('.v3EventDelete');
+    if(!button||!eventList.contains(button))return;
+    removeSelectedEvent(Number(button.dataset.v3EventIndex),button.dataset.v3EventId);
   });
   repeatButton.addEventListener('click',()=>{
     repeatAction=!repeatAction;

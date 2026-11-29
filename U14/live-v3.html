@@ -8,12 +8,12 @@
 <title>ASM70 · Live Stats V3 · Turbo</title>
 <link rel="stylesheet" href="./live.css">
 <link rel="stylesheet" href="./live-v2.css?v=20261102-cloud-1">
-<link rel="stylesheet" href="./live-v3.css?v=20261129-fouls-1">
+<link rel="stylesheet" href="./live-v3.css?v=20261129-events-1">
 </head>
 <body>
 <div id="setupView" class="setup">
   <div class="setupCard">
-    <div class="setupHead"><h1>ASM70 · Live Stats V3.3</h1><p>Modalità Turbo per smartphone: azioni e giocatori nella stessa schermata, senza scorrimento durante la partita.</p><p><a class="v3LegacyLink" href="./live.html">Torna alla V2</a></p></div>
+    <div class="setupHead"><h1>ASM70 · Live Stats V3.4</h1><p>Modalità Turbo per smartphone: azioni e giocatori nella stessa schermata, senza scorrimento durante la partita.</p><p><a class="v3LegacyLink" href="./live.html">Torna alla V2</a></p></div>
     <div class="setupBody">
       <div class="formgrid">
         <div class="field full"><label>Partita dal calendario U14</label><select id="gameSelect"><option value="">Partita manuale</option></select></div>
@@ -95,7 +95,7 @@
   <main class="content">
     <section id="tabLive">
       <div class="panel v3MainPanel">
-        <div class="panelHead"><div class="panelTitle">ASM70 V3.3 · AZIONE</div><div class="courtHead"><button id="quickUndo" class="miniBtn">↶ Annulla</button></div></div>
+        <div class="panelHead"><div class="panelTitle">ASM70 V3.4 · AZIONE</div><div class="courtHead"><button id="quickUndo" class="miniBtn">↶ Annulla</button></div></div>
         <div id="quickCapture" class="quickCapture simpleCapture">
           <div class="quickCaptureHead">
             <div><b id="quickTitle">Tocca l'azione ASM70</b><span id="quickHint">Poi il giocatore già visibile nella griglia.</span></div>
@@ -131,8 +131,8 @@
 
     <section id="tabHistory" class="hidden">
       <div class="panel historyPanel">
-        <div class="panelHead"><div><div class="panelTitle">Cronologia completa della partita</div><div class="panelSub">Quarto, tempo, squadra, numero, azione e punteggio dopo ogni evento.</div></div><div class="statsTop"><button id="historyUndo" class="miniBtn">↶ Annulla ultima</button><button id="exportHistory" class="miniBtn orange">Esporta cronologia</button><button id="clearEvents" class="miniBtn red">Azzera</button></div></div>
-        <div class="historyHead"><span>Tempo</span><span>Squadra</span><span>#</span><span>Azione</span><span>Score</span></div>
+        <div class="panelHead"><div><div class="panelTitle">Cronologia completa della partita</div><div class="panelSub">Elimina una riga specifica senza cancellare le azioni successive. Punteggio e statistiche si aggiornano automaticamente.</div></div><div class="statsTop"><button id="historyUndo" class="miniBtn">↶ Annulla ultima</button><button id="exportHistory" class="miniBtn orange">Esporta cronologia</button><button id="clearEvents" class="miniBtn red">Azzera</button></div></div>
+        <div class="historyHead"><span>Tempo</span><span>Squadra</span><span>#</span><span>Azione</span><span>Score</span><span>Elimina</span></div>
         <div id="eventList" class="eventList fullHistory"></div>
       </div>
     </section>
@@ -176,7 +176,7 @@
 <div id="toast" class="toast hidden"></div>
 
 <script src="./live-v2.js?v=20261117-pdf-1"></script>
-<script src="./live-v3-quick.js?v=20261129-fouls-1"></script>
+<script src="./live-v3-quick.js?v=20261129-events-1"></script>
 <script src="./live-cloud.js?v=20261107-cloud-2"></script>
 <script>
 if('serviceWorker' in navigator){
