@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102e45">
+<title>ASM70 U14 · Campionato, classifiche FIP e Silver</title>
+<style>
+:root{--navy:#112c43;--ink:#1a3448;--teal:#007e78;--line:#cbdde6;--muted:#607889;--green:#006848;--amber:#a76510;--pale:#f2f8fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#e9f1f5;color:var(--ink);font:15px/1.48 system-ui,-apple-system,'Segoe UI',sans-serif}
+header{background:linear-gradient(135deg,#102b41,#23536b);color:white;padding:28px 18px}.inner,main{max-width:1220px;margin:auto}.back{display:inline-block;color:#d4fcf0;font-weight:800;text-decoration:none;margin-bottom:12px}.back:hover{text-decoration:underline}
+.kicker{text-transform:uppercase;letter-spacing:.1em;color:#9be9d7;font-weight:900;font-size:.81rem}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:7px 0 11px}h2{font-size:1.36rem;margin:0 0 11px}h3{font-size:1.06rem;margin:15px 0 7px}p{margin:8px 0}.lead{max-width:860px;color:#dfedf2}
+.stamp{margin-top:15px;display:inline-block;background:#b8f5e4;color:#075b50;border-radius:20px;padding:7px 13px;font-size:.8rem;font-weight:850}
+main{padding:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric{border:1px solid #c5dbe5;background:#fff;border-radius:14px;padding:14px 12px}.metric b{display:block;color:#036d73;font-size:1.8rem;line-height:1.1}.metric span{display:block;color:#5a7584;font-size:.81rem;font-weight:650;margin-top:3px}
+.notice{background:#fff8e6;border-left:5px solid #be8930;padding:13px 15px;border-radius:9px;margin:12px 0 17px}.notice.good{background:#ebfaf4;border-color:#04927a}
+.layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,.78fr);gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px #1638510a;padding:17px;margin-bottom:16px;min-width:0}
+.sub{color:var(--muted);font-size:.89rem}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}button,select{font:inherit}button{border:1px solid #b2cdd8;color:#184256;background:#eef7fa;cursor:pointer;border-radius:10px;font-weight:800;padding:9px 12px;min-height:44px}button:hover{background:#d7edef}button.primary{background:#087e78;color:white;border-color:#087e78}button.primary:hover{background:#006761}button.active{background:#c9f3e7;border-color:#3fac95}button:disabled{opacity:.42;cursor:not-allowed}
+select,input{font:inherit;border:1px solid #acc5d0;border-radius:10px;background:white;padding:10px;min-height:43px}input[type=search]{display:block;width:100%;margin:12px 0}label{font-weight:750;color:#356079}
+.fip-group{border:1px solid #d5e5eb;border-radius:12px;overflow:hidden;margin:12px 0;background:#fff}summary{cursor:pointer;background:#eef6fa;padding:12px 13px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px}summary::-webkit-details-marker{display:none}summary::before{content:'▸';color:var(--teal);font-size:1.2rem}details[open] summary::before{content:'▾'}summary strong{font-size:1.03rem}summary .small{color:#688491;font-size:.76rem;font-weight:650}summary .badge{background:#d4f7e8;color:#00573a;padding:5px 9px;border-radius:20px;font-size:.76rem;font-weight:850;white-space:nowrap}
+.tablewrap{overflow-x:auto}.standing{width:100%;border-collapse:collapse;min-width:590px;font-size:.84rem}.standing th{background:#f9fbfc;color:#496675;text-align:center;padding:9px 5px;border-bottom:1px solid #c6dae3}.standing th.teamhead{text-align:left}.standing td{padding:11px 5px;text-align:center;border-bottom:1px solid #e8f0f3;white-space:nowrap}.standing tr:last-child td{border-bottom:0}.standing tr.mine{background:#e8f8f2}.standing tr.top{background:#f4fcf8}.standing tr.mine.top{background:#e8f8f2}.standing td.team{text-align:left;white-space:normal;min-width:170px}.team b{font-size:.88rem}.team small{display:block;color:#718994;font-size:.76rem}.place{display:inline-grid;place-items:center;width:30px;height:30px;background:#d6e8ed;border-radius:50%;font-weight:900;color:#315b69}.place.top{background:#c9f2df;color:#076447}.mine .place{background:#0b8d7a;color:white}.plus{padding:6px 7px;min-height:35px;font-size:.76rem;white-space:nowrap}.plus.on{background:#128278;color:white}.source{border-top:1px solid #e2edf2;padding:10px 12px;font-size:.8rem;background:#fbfeff}.source a{font-weight:800;color:#096a83}
+.guess{display:grid;grid-template-columns:38px minmax(0,1fr) 36px;gap:10px;align-items:center;border:1px solid #d4e4ea;border-radius:12px;background:#f9fcfe;padding:10px;margin:8px 0}.guess.mine{background:#eaf9f4;border-color:#83c1a8}.ball{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;font-weight:900;background:#d9ebf2;color:#306279}.guess.mine .ball{background:#087f75;color:#fff}.guess b{display:block;font-size:.87rem}.guess small{display:block;color:#667f8b;font-size:.76rem}.remove{min-height:35px;width:35px;padding:0;border-radius:50%}.placeholder{border-style:dashed;color:#8da2aa}.low{font-size:.86rem;color:#527181}.legend{background:#eff7fa;padding:12px;border-radius:12px;color:#486779;font-size:.86rem}.legend p{margin:5px 0}a{color:#087d8d}a:hover{text-decoration:none}.plainlist{margin:8px 0 3px;padding-left:22px}.plainlist li{padding:4px 0}.footer{text-align:center;color:#728b99;font-size:.78rem;margin:22px 0}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #efa932;outline-offset:3px}
+@media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
+@media(max-width:530px){.cards{gap:7px}.metric{padding:11px}.metric b{font-size:1.5rem}.standing{min-width:0;font-size:.77rem}.standing th,.standing td{padding:8px 4px}.standing td.team{min-width:115px}.standing .optional{display:none}.standing .plus{font-size:.7rem;max-width:83px;white-space:normal;line-height:1.1}.fip-group{margin:9px 0}summary{padding:10px}summary strong{font-size:.94rem}summary .badge{font-size:.69rem}}
+@media print{body{background:#fff}header{print-color-adjust:exact}.controls,.plus,.remove,#search{display:none!important}.layout{display:block}details.fip-group{break-inside:avoid}details.fip-group:not([open]){display:none}.panel{box-shadow:none}.source{font-size:.7rem}.cards{display:flex}.metric{flex:1}#scenario{page-break-before:always}}
+</style>
+</head>
+<body>
+<header><div class="inner">
+<a class="back" href="./index.html">← Torna all'HUB U14</a>
+<div class="kicker">ZetaBi Morbegno 70 · Under 14 regionale maschile</div>
+<h1>Classifiche vere FIP e possibili avversarie Silver</h1>
+<p class="lead">Le classifiche dei gironi F–M vengono sincronizzate dal portale FIP quattro volte al giorno. Punti, gare, vittorie, sconfitte e canestri sono ufficiali; le possibili avversarie Silver sono una simulazione, non un sorteggio FIP.</p>
+<span class="stamp" id="sync-stamp">CARICAMENTO AGGIORNAMENTO FIP…</span>
+</div></header>
+<main>
+<div class="cards">
+ <div class="metric"><b id="silver-metric">Silver ✓</b><span id="silver-detail">Qualificazione già matematica</span></div>
+ <div class="metric"><b id="mine-points">8 punti</b><span id="mine-record">4 vittorie · 3 sconfitte</span></div>
+ <div class="metric"><b>8 gironi</b><span>Classifiche F–M, tutte già compilate</span></div>
+ <div class="metric"><b>24</b><span>Posti attuali in zona top 3</span></div>
+</div>
+<div class="notice good" id="qualification"><b>Qualificazione Silver matematica.</b> Al 1 dicembre Morbegno ha già almeno il terzo posto assicurato; il piazzamento definitivo deve ancora essere deciso.</div>
+<div class="layout">
+<section class="panel">
+ <h2>1 · Classifiche dei possibili gironi di provenienza</h2>
+ <p class="sub">Le tre squadre evidenziate in verde sono <b>attualmente</b> nelle posizioni che portano alla Silver. Le posizioni possono ancora cambiare. Tocca un girone per vedere la classifica completa.</p>
+ <div class="controls"><button type="button" class="filter active" data-filter="ALL">Tutti gli 8 gironi</button><button type="button" class="filter" data-filter="near">I, H e L vicini</button><button type="button" class="filter" data-filter="top">Solo top 3</button><button type="button" class="filter" data-filter="I">Solo girone I</button></div>
+ <input id="search" type="search" placeholder="Cerca una squadra, una città o un girone…" aria-label="Cerca squadra">
+ <div id="status" class="low" aria-live="polite"></div>
+ <div id="groups"></div>
+</section>
+<aside>
+ <section id="scenario" class="panel">
+  <h2>2 · Esempio del nostro futuro girone Silver</h2>
+  <p class="sub">L'esempio predefinito distribuisce gli avversari in <b>due prime, due seconde e due terze</b>. <b>Civate non è inserita</b>: l'abbiamo già affrontata. Questo non significa che la FIP escluda nuovi incroci tra squadre dello stesso girone iniziale.</p>
+  <div class="controls"><label for="size">Numero di squadre:</label><select id="size"><option value="7">7 squadre</option><option value="8">8 squadre</option></select></div>
+  <h3>Scegli il tipo di simulazione</h3>
+  <div class="controls"><button type="button" class="preset primary" data-preset="balanced">Equilibrato</button><button type="button" class="preset" data-preset="second">Seconde e terze</button><button type="button" class="preset" data-preset="hard">Molto difficile</button><button id="clear" type="button">Svuota avversarie</button></div>
+  <p id="presetHelp" class="sub">Scenario puramente indicativo, non abbinamento FIP.</p>
+  <div id="picked"></div><p id="cap" class="low"></p>
+  <div class="legend"><p><b>Seconde fase:</b> in Silver vanno le prime 3 dei 22 gironi iniziali (66 squadre), ripartite in 3 gironi da 8 e 6 da 7.</p><p><b>Partite:</b> 12 se siamo in 7, 14 se siamo in 8.</p><p><b>Abbinamenti:</b> FIP valuta anche posizioni di classifica iniziale e vicinanza geografica. La composizione esatta non è ancora pubblicata.</p></div>
+ </section>
+ <section class="panel">
+  <h2>3 · Le squadre oggi più vicine alla qualificazione</h2>
+  <p class="sub">Queste sono le attuali prime tre dei singoli gironi, senza ipotizzare la classifica finale.</p>
+  <div id="summary"></div>
+ </section>
+ <section class="panel"><h2>Come leggere questi dati</h2>
+  <ul class="plainlist"><li><b>Pt:</b> punti di classifica (2 per vittoria).</li><li><b>G:</b> partite giocate; <b>V:</b> vittorie; <b>P:</b> sconfitte.</li><li><b>Diff.:</b> canestri segnati meno canestri subiti; utile come fotografia della forza realizzativa, ma non determina sempre gli spareggi.</li></ul>
+  <div class="notice" id="sync-message"><b>Sincronizzazione:</b> il sito verifica gli aggiornamenti FIP quattro volte al giorno. Se il portale FIP non risponde, conserviamo l'ultima classifica valida. Qui sarà indicato quando è stata verificata.</div>
+  <p class="sub"><b>Seconda fase:</b> i gironi Silver effettivi saranno mostrati come ufficiali solo quando la FIP ne pubblicherà composizione e codici. Le squadre inserite nel simulatore sono sempre ipotesi.</p>
+ </section>
+</aside>
+</div>
+<p class="footer">ASM70 U14 · Classifiche ufficiali FIP sincronizzate periodicamente · Proiezione Silver indicativa e non ufficiale · <a href="./index.html">Calendario e risultati del nostro girone</a></p>
+</main>
+<script>
+'use strict';
+// Ogni riga: nome visualizzato, città, punti, gare, vittorie, sconfitte, PF, PS.
+// Ordine dei team = graduatoria riportata da FIP il 1 dicembre 2026.
+let GROUPS=[
+{g:'I',area:'Sondrio e Lecco',office:'PBG',teams:[
+ ['G.S. GIOVANILE CIVATESE','Civate',16,8,8,0,754,342],
+ ['ZetaBi MORBEGNO 70','Morbegno',8,7,4,3,440,490],
+ ['CARPE DIEM BASKET','Calolziocorte',6,7,3,4,441,414],
+ ['BASKET LECCO','Lecco',4,8,2,6,405,586],
+ ['BASKET CLUB TIRANO','Tirano',2,6,1,5,262,470]]},
+{g:'H',area:'Meratese e Adda',office:'PBG',teams:[
+ ['GRUPPO SPORTIVO BONATE SOTTO','Bonate Sotto',16,8,8,0,687,381],
+ ['RHINOS ROBBIATE','Robbiate',12,8,6,2,529,443],
+ ['CALUSCHESE BASKET','Calusco d’Adda',8,8,4,4,527,457],
+ ['DI. PO. VIMERCATE','Vimercate',6,8,3,5,452,468],
+ ['PALL. AURORA 1966 TREZZO','Trezzo sull’Adda',6,8,3,5,446,590],
+ ['FORTITUDO BUSNAGO','Busnago',0,8,0,8,319,621]]},
+{g:'L',area:'Lecco e Como',office:'PVA',teams:[
+ ["LE BOCCE CASA DELLA GIOVENTU'",'Erba',12,6,6,0,544,280],
+ ["PALLACANESTRO CANTU'",'Cantù',8,5,4,1,411,272],
+ ['BASKET COSTA','Costa Masnaga',6,6,3,3,434,449],
+ ['PALLACANESTRO ALBAVILLA','Albavilla',2,6,1,5,291,454],
+ ['PALLACANESTRO CABIATE','Cabiate',0,5,0,5,227,452]]},
+{g:'G',area:'Bergamo',office:'PBG',teams:[
+ ['SERIANA BK 75','Nembro',12,6,6,0,567,298],
+ ['LUSSANA BERGAMO','Bergamo',8,6,4,2,420,394],
+ ['VIRTUS PALL. GORLE','Gorle',6,6,3,3,423,420],
+ ['PALAVAL BASKET 2004','Paladina',4,7,2,5,433,549],
+ ['EXCELSIOR BERGAMO','Bergamo',2,7,1,6,400,582]]},
+{g:'M',area:'Como e hinterland',office:'PVA',teams:[
+ ['ESSETECH VIRTUS CERMENATE','Cermenate',14,8,7,1,600,344],
+ ['AMICI DELLA PALL. VARESE','Varese',12,8,6,2,532,410],
+ ['INDIPENDENTE APPIANO','Appiano Gentile',8,7,4,3,513,441],
+ ['BLACKCOURTH BK CUCCIAGO BULLS','Cucciago',8,8,4,4,440,397],
+ ['G.S. VILLAGUARDIA','Villa Guardia',4,8,2,6,351,521],
+ ['LARIO ACADEMY','Casnate con Bernate',0,7,0,7,228,551]]},
+{g:'F',area:'Bassa Bergamasca e Adda',office:'PBG',teams:[
+ ['BASKET 86 CARAVAGGIO','Caravaggio',16,8,8,0,786,282],
+ ['VISCONTI BRIGNANO','Brignano Gera d’Adda',10,7,5,2,460,351],
+ ['FORZE VIVE INZAGO','Inzago',10,7,5,2,514,484],
+ ['SCUOLA BASKET TREVIGLIO','Treviglio',6,8,3,5,503,583],
+ ["NPdA CASSANO D'ADDA",'Cassano d’Adda',2,7,1,6,385,601],
+ ['GRUPPO BK COLOGNO AL SERIO','Cologno al Serio',0,7,0,7,268,615]]},
+{g:'K',area:'Brianza',office:'PBG',teams:[
+ ['PALL. LISSONE','Lissone',14,8,7,1,545,421],
+ ['Rimadesio AURORA DESIO 94','Desio',12,8,6,2,579,492],
+ ['INCANET BK CESANO SEVESO','Cesano Maderno',8,8,4,4,446,488],
+ ['Basket Seregno','Seregno',6,8,3,5,415,484],
+ ['MASTERS CARATE','Carate Brianza',6,8,3,5,448,461],
+ ['LESMO 2004','Lesmo',2,8,1,7,454,541]]},
+{g:'J',area:'Monza e Brianza',office:'PBG',teams:[
+ ['PALL. MONZA FORTI E LIBERI nero','Monza',14,8,7,1,671,371],
+ ['CSA AGRATE BRIANZA','Agrate Brianza',12,8,6,2,510,457],
+ ['SDI BASKET BRUGHERIO','Brugherio',12,8,6,2,447,337],
+ ['ASA CINISELLO','Cinisello Balsamo',6,7,3,4,371,402],
+ ['PALL. MONZA FORTI E LIBERI bianco','Monza',2,7,1,6,265,467],
+ ['ASD MB501','Vedano al Lambro',0,8,0,8,368,598]]}
+];
+const $=id=>document.getElementById(id), KEY='asm70_fip_dynamic_scenario_v1';
+let MINE='I:1';
+const PRESETS={
+ balanced:['H:1','H:2','L:1','L:2','L:0','M:0','G:1'],
+ second:['H:1','H:2','L:1','L:2','G:1','G:2','M:2'],
+ hard:['H:0','L:0','G:0','F:0','M:0','K:0','J:0']
+};
+const PRESET_DESCRIPTIONS={
+ balanced:'Equilibrato: due prime, due seconde e due terze fra le avversarie. Nessuna rivincita con Civate nell’esempio.',
+ second:'Seconde e terze: ipotesi meno impegnativa per confrontare squadre di fascia vicina. Non è un criterio obbligatorio per FIP.',
+ hard:'Molto difficile: prova a immaginare diverse prime classificate insieme. È un caso estremo, non una previsione.'
+};
+let state={size:7,chosen:PRESETS.balanced.slice(0,6),filter:'ALL',search:'',preset:'balanced'};
+const valid=new Set(GROUPS.flatMap(g=>g.teams.map((_,i)=>g.g+':'+i)));
+try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&[7,8].includes(Number(old.size))&&Array.isArray(old.chosen)){
+state.size=Number(old.size);state.chosen=[...new Set(old.chosen)].filter(k=>valid.has(k)&&k!==MINE&&Number(k.split(':')[1])<3).slice(0,state.size-1);state.preset=['balanced','second','hard'].includes(old.preset)?old.preset:'custom';
+}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({size:state.size,chosen:state.chosen,preset:state.preset}));}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function byId(key){const [g,i]=key.split(':');const group=GROUPS.find(v=>v.g===g);return group?{group,i:Number(i),t:group.teams[Number(i)]}:null;}
+function fipUrl(g){return 'https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice='+g.office+'&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone='+({'F':85645,'G':85646,'H':85647,'I':85648,'J':85649,'K':85650,'L':85651,'M':85652}[g.g]);}
+function choose(k){if(state.chosen.includes(k))state.chosen=state.chosen.filter(x=>x!==k);else if(state.chosen.length>=state.size-1){alert('Il girone è completo: rimuovi una squadra o imposta 8 partecipanti.');return;}else state.chosen.push(k);state.preset='custom';save();render();}
+function render(){document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===state.filter));$('search').value=state.search;$('size').value=String(state.size);
+let html='',visible=0;const q=state.search.toLocaleLowerCase('it');
+for(const g of GROUPS){if(state.filter==='near'&&!['I','H','L'].includes(g.g))continue;if(state.filter==='I'&&g.g!=='I')continue;
+ const records=g.teams.map((t,i)=>({t,i,k:g.g+':'+i})).filter(({t,i})=>(state.filter!=='top'||i<3)&&[t[0],t[1],g.g].some(v=>v.toLocaleLowerCase('it').includes(q)));
+ if(!records.length)continue;visible+=records.length;
+ let rows='';for(const {t,i,k} of records){const selected=state.chosen.includes(k),mine=k===MINE,top=i<3;
+ const button=mine?'<button type="button" disabled class="plus">Noi</button>':top?`<button type="button" class="plus ${selected?'on':''}" data-pick="${k}">${selected?'✓ Scelta':'Aggiungi'}</button>`:'<span class="sub">Bronze*</span>';
+ rows+=`<tr class="${top?'top ':''}${mine?'mine':''}"><td><span class="place ${top?'top':''}">${i+1}</span></td><td class="team"><b>${esc(t[0])}${mine?' ★':''}</b><small>${esc(t[1])}</small></td><td><b>${t[2]}</b></td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td><td class="optional">${t[6]}</td><td class="optional">${t[7]}</td><td class="optional">${t[6]-t[7]>0?'+':''}${t[6]-t[7]}</td><td>${button}</td></tr>`;
+ }
+ html+=`<details class="fip-group" ${(q||['I','H','L'].includes(g.g))?'open':''}><summary><div><strong>Girone ${g.g} · ${esc(g.area)}</strong><div class="small">${g.teams.length} squadre · FIP ${esc(g.office)} · ${g.teams.filter(x=>x[3]===8).length} con 8 gare</div></div><span class="badge">Prime 3 → Silver</span></summary><div class="tablewrap"><table class="standing"><thead><tr><th>#</th><th class="teamhead">Squadra</th><th>Pt</th><th>G</th><th>V</th><th>P</th><th class="optional">PF</th><th class="optional">PS</th><th class="optional">Diff.</th><th>Ipotesi</th></tr></thead><tbody>${rows}</tbody></table></div><div class="source"><a href="${esc(fipUrl(g))}" target="_blank" rel="noopener noreferrer">Apri la classifica FIP del girone ${g.g} aggiornata online ↗</a></div></details>`;
+}
+$('status').textContent=visible+' squadre mostrate · verde = oggi tra le prime 3 · asterisco Bronze = fuori dalle prime 3 oggi, non esclusione matematica.';
+$('groups').innerHTML=html||'<p>Nessun risultato per questa ricerca.</p>';
+document.querySelectorAll('[data-pick]').forEach(x=>x.onclick=()=>choose(x.dataset.pick));renderPicked();}
+function renderPicked(){document.querySelectorAll('.preset').forEach(b=>{b.classList.toggle('primary',b.dataset.preset===state.preset);b.classList.toggle('active',b.dataset.preset===state.preset);});$('presetHelp').textContent=PRESET_DESCRIPTIONS[state.preset]||'Hai personalizzato la simulazione scegliendo le avversarie.';const us=byId(MINE),m=us?.t;let html=`<div class="guess mine"><span class="ball">1</span><div><b>${esc(m?.[0]||'MORBEGNO 70')}</b><small>Girone I · ${us?us.i+1:'?'}° oggi · ${m?.[2]??'?'} pt · ${m?.[4]??'?'}V/${m?.[5]??'?'}P</small></div><span></span></div>`;
+for(let i=0;i<state.chosen.length;i++){const k=state.chosen[i],v=byId(k);if(!v)continue;html+=`<div class="guess"><span class="ball">${i+2}</span><div><b>${esc(v.t[0])}</b><small>Girone ${v.group.g} · ${v.i+1}° oggi · ${v.t[2]} pt · ${v.t[4]}V/${v.t[5]}P</small></div><button type="button" class="remove" title="Togli ${esc(v.t[0])}" aria-label="Togli ${esc(v.t[0])}" data-remove="${k}">×</button></div>`;}
+for(let i=state.chosen.length+1;i<state.size;i++){html+=`<div class="guess placeholder"><span class="ball">${i+1}</span><div><b>Posto libero</b><small>Aggiungi una squadra tra le attuali top 3.</small></div><span></span></div>`;}
+$('picked').innerHTML=html;
+$('cap').textContent=state.chosen.length+' avversarie su '+(state.size-1)+' · '+(state.size===7?12:14)+' partite nella seconda fase, andata e ritorno. Il girone resta un’ipotesi geografica.';
+document.querySelectorAll('[data-remove]').forEach(x=>x.onclick=()=>choose(x.dataset.remove));}
+function renderSummary(){let html='';for(const g of GROUPS){const first=g.teams.slice(0,3).map((t,i)=>`${i+1}° ${esc(t[0])} (${t[2]} pt)`).join('<br>');html+=`<div style="padding:9px 0;border-bottom:1px solid #e5eef2"><b style="color:#066d71">Girone ${g.g}</b><div style="font-size:.83rem;color:#4f7280">${first}</div></div>`;}$('summary').innerHTML=html;}
+document.querySelectorAll('.filter').forEach(x=>x.onclick=()=>{state.filter=x.dataset.filter;render();});
+$('search').oninput=e=>{state.search=e.target.value;render();};
+$('size').onchange=e=>{state.size=Number(e.target.value);state.chosen=state.chosen.slice(0,state.size-1);save();render();};
+document.querySelectorAll('.preset').forEach(b=>b.onclick=()=>{state.preset=b.dataset.preset;state.chosen=PRESETS[state.preset].slice(0,state.size-1);save();render();});
+$('clear').onclick=()=>{state.chosen=[];state.preset='custom';save();render();};
+function updateQualification(){
+ const ourGroup=GROUPS.find(g=>g.g==='I');if(!ourGroup)return;
+ const place=ourGroup.teams.findIndex(t=>/MORBEGNO\s*70/i.test(t[0]));if(place<0)return;
+ MINE='I:'+place;
+ const ours=ourGroup.teams[place];
+ $('mine-points').textContent=ours[2]+' punti';
+ $('mine-record').textContent=ours[4]+' vittorie · '+ours[5]+' sconfitte';
+ // Con cinque partecipanti, due inseguitrici che non possono più arrivare
+ // ai nostri punti garantiscono matematicamente un posto nelle prime tre.
+ const safe=ourGroup.teams.filter((t,i)=>i!==place&&t[2]+2*Math.max(0,8-t[3])<ours[2]).length>=2;
+ $('silver-metric').textContent=safe?'Silver ✓':'Silver ?';
+ $('silver-detail').textContent=safe?'Qualificazione già matematica':'Qualificazione ancora da confermare';
+ $('qualification').innerHTML=safe
+  ?`<b>Qualificazione Silver matematica.</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). Almeno due inseguitrici non possono più raggiungerci: la Silver è assicurata, il piazzamento definitivo resta da stabilire.`
+  :`<b>Situazione del girone I:</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). La qualificazione matematica va ancora verificata con gli scontri e le gare rimaste.`;
+}
+async function syncFromFipArchive(){
+ try{
+  const response=await fetch('./classifiche-gironi-fip.json?rev='+Date.now(),{cache:'no-store'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const data=await response.json();
+  if(!Array.isArray(data.groups)||data.groups.length!==8||!data.updated_at)throw Error('Archivio incompleto');
+  const current=new Map(GROUPS.map(g=>[g.g,g]));
+  const next=[];
+  for(const g of data.groups){
+   const old=current.get(g.g);
+   if(!old||!Array.isArray(g.teams)||g.teams.length!==old.teams.length||!g.teams.every((t,i)=>t.posizione===i+1&&t.squadra))throw Error('Girone '+g.g+' incompleto');
+   const oldCities=new Map(old.teams.map(t=>[t[0].toLocaleUpperCase('it'),t[1]]));
+   next.push({g:g.g,area:g.area||old.area,office:g.comitato||old.office,url:g.url,teams:g.teams.map(t=>[
+    t.squadra,oldCities.get(t.squadra.toLocaleUpperCase('it'))||(/MORBEGNO 70/i.test(t.squadra)?'Morbegno':''),
+    t.punti,t.giocate,t.vinte,t.perse,t.pf,t.ps
+   ])});
+  }
+  GROUPS=['I','H','L','G','M','F','K','J'].map(letter=>next.find(g=>g.g===letter));
+  const date=new Date(data.updated_at),hours=(Date.now()-date.getTime())/3600000;
+  if(!Number.isFinite(hours))throw Error('Data aggiornamento non valida');
+  const fmt=date.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'});
+  const delayed=hours>36;
+  $('sync-stamp').textContent=data.seed?'📌 FOTOGRAFIA FIP · 1 DICEMBRE 2026':(delayed?'⚠ DATI DA VERIFICARE · ':'FIP SINCRONIZZATA · ')+fmt;
+  $('sync-message').innerHTML=data.seed
+   ?`<b>Primo avvio:</b> questa è la fotografia delle classifiche FIP del 1 dicembre 2026. La sincronizzazione automatica sostituirà questi dati dopo il primo controllo riuscito; nel frattempo puoi consultare i link FIP ufficiali.`
+   :delayed
+   ?`<b>Attenzione:</b> l'ultimo controllo valido risale al ${esc(fmt)}. I risultati potrebbero essere cambiati; verifica il collegamento al portale FIP del singolo girone.`
+   :`<b>Sincronizzazione attiva:</b> l'ultima verifica completa FIP è del ${esc(fmt)}. Il controllo automatico è previsto quattro volte al giorno; se FIP non risponde, conserviamo l'ultima copia valida.`;
+  updateQualification();state.chosen=state.chosen.filter(k=>k!==MINE);renderSummary();render();
+ }catch(error){
+  $('sync-stamp').textContent='⚠ FOTOGRAFIA LOCALE · 1 DICEMBRE 2026';
+  $('sync-message').innerHTML='<b>Sincronizzazione non disponibile.</b> Stai vedendo la fotografia del 1 dicembre 2026 inclusa nella pagina. Apri i link FIP sotto ogni girone per la classifica corrente.';
+  console.warn('Archivio FIP non disponibile:',error);
+ }
+}
+updateQualification();renderSummary();render();syncFromFipArchive();
+</script>
+</body>
+</html>
