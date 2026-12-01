@@ -207,10 +207,10 @@ async function syncFromFipArchive(){
   const current=new Map(GROUPS.map(g=>[g.g,g]));
   const next=[];
   for(const g of data.groups){
-   const old=current.get(g.g);
-   if(!old||!Array.isArray(g.teams)||g.teams.length!==old.teams.length||!g.teams.every((t,i)=>t.posizione===i+1&&t.squadra))throw Error('Girone '+g.g+' incompleto');
+   const old=current.get(g.girone);
+   if(!old||!Array.isArray(g.teams)||g.teams.length!==old.teams.length||!g.teams.every((t,i)=>t.posizione===i+1&&t.squadra))throw Error('Girone '+g.girone+' incompleto');
    const oldCities=new Map(old.teams.map(t=>[t[0].toLocaleUpperCase('it'),t[1]]));
-   next.push({g:g.g,area:g.area||old.area,office:g.comitato||old.office,url:g.url,teams:g.teams.map(t=>[
+   next.push({g:g.girone,area:g.area||old.area,office:g.comitato||old.office,url:g.url,teams:g.teams.map(t=>[
     t.squadra,oldCities.get(t.squadra.toLocaleUpperCase('it'))||(/MORBEGNO 70/i.test(t.squadra)?'Morbegno':''),
     t.punti,t.giocate,t.vinte,t.perse,t.pf,t.ps
    ])});
