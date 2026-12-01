@@ -15,7 +15,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-OUT = Path(__file__).resolve().parents[0] / "classifiche-gironi-fip.json"
+OUT = Path(__file__).resolve().parents[1] / "U14" / "classifiche-gironi-fip.json"
 
 # Codici FIP verificati per la prima fase del 2026/27. Non sono i gironi Silver.
 GROUPS = (
@@ -117,7 +117,7 @@ def main():
     }
     if OUT.exists():
         previous = json.loads(OUT.read_text(encoding="utf-8"))
-        if previous.get("groups") == groups:
+        if previous.get("groups") == groups and not previous.get("seed"):
             checked = previous.get("updated_at")
             try:
                 age = now - datetime.fromisoformat(checked.replace("Z", "+00:00"))
