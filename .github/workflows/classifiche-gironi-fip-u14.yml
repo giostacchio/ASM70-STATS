@@ -1,0 +1,35 @@
+name: Classifiche FIP U14 - Gironi F-M
+
+on:
+  schedule:
+    # Quattro controlli al giorno, separati dal controllo del nostro girone I.
+    - cron: '47 2,8,14,20 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: classifica-fip-u14-gironi
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Controlla il parser prima di sincronizzare
+        run: python scripts/test_fip_gironi_u14.py
+      - name: Controlla le 8 classifiche ufficiali FIP
+        run: python scripts/update_fip_gironi_u14.py
+      - name: Pubblica una nuova copia solo se valida e cambiata
+        run: |
+          git add U14/classifiche-gironi-fip.json
+          if git diff --cached --quiet; then exit 0; fi
+          git -c user.name='ASM70 FIP Bot' -c user.email='actions@users.noreply.github.com' commit -m 'Aggiorna gli 8 gironi FIP U14'
+          git push
