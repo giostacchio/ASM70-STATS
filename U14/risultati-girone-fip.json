@@ -2,7 +2,7 @@
   "source": "FIP",
   "girone": "Under 14 Maschile Regionale - Girone I",
   "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5",
-  "updated_at": "2026-11-29T17:54:40+00:00",
+  "updated_at": "2026-12-01T05:49:57+00:00",
   "matches": [
     {
       "id": "007507",
@@ -228,9 +228,9 @@
       "ora": "19:30",
       "casa": "G.S. GIOVANILE CIVATESE",
       "ospite": "BASKET LECCO",
-      "punti_casa": null,
-      "punti_ospite": null,
-      "giocata": false
+      "punti_casa": 118,
+      "punti_ospite": 49,
+      "giocata": true
     },
     {
       "id": "007525",
