@@ -2,331 +2,14 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "seed": true,
-  "snapshot_date": "2026-12-01",
-  "updated_at": "2026-12-01T00:00:00Z",
+  "updated_at": "2026-12-01T09:25:29+00:00",
   "groups": [
-    {
-      "girone": "I",
-      "area": "Sondrio e Lecco",
-      "comitato": "PBG",
-      "fip_id": 85648,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5",
-      "teams": [
-        {
-          "posizione": 1,
-          "squadra": "G.S. GIOVANILE CIVATESE",
-          "punti": 16,
-          "giocate": 8,
-          "vinte": 8,
-          "perse": 0,
-          "pf": 754,
-          "ps": 342
-        },
-        {
-          "posizione": 2,
-          "squadra": "ZetaBi MORBEGNO 70",
-          "punti": 8,
-          "giocate": 7,
-          "vinte": 4,
-          "perse": 3,
-          "pf": 440,
-          "ps": 490
-        },
-        {
-          "posizione": 3,
-          "squadra": "CARPE DIEM BASKET",
-          "punti": 6,
-          "giocate": 7,
-          "vinte": 3,
-          "perse": 4,
-          "pf": 441,
-          "ps": 414
-        },
-        {
-          "posizione": 4,
-          "squadra": "BASKET LECCO",
-          "punti": 4,
-          "giocate": 8,
-          "vinte": 2,
-          "perse": 6,
-          "pf": 405,
-          "ps": 586
-        },
-        {
-          "posizione": 5,
-          "squadra": "BASKET CLUB TIRANO",
-          "punti": 2,
-          "giocate": 6,
-          "vinte": 1,
-          "perse": 5,
-          "pf": 262,
-          "ps": 470
-        }
-      ]
-    },
-    {
-      "girone": "H",
-      "area": "Meratese e Adda",
-      "comitato": "PBG",
-      "fip_id": 85647,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85647&codice_ar=0&giornata=5",
-      "teams": [
-        {
-          "posizione": 1,
-          "squadra": "GRUPPO SPORTIVO BONATE SOTTO",
-          "punti": 16,
-          "giocate": 8,
-          "vinte": 8,
-          "perse": 0,
-          "pf": 687,
-          "ps": 381
-        },
-        {
-          "posizione": 2,
-          "squadra": "RHINOS ROBBIATE",
-          "punti": 12,
-          "giocate": 8,
-          "vinte": 6,
-          "perse": 2,
-          "pf": 529,
-          "ps": 443
-        },
-        {
-          "posizione": 3,
-          "squadra": "CALUSCHESE BASKET",
-          "punti": 8,
-          "giocate": 8,
-          "vinte": 4,
-          "perse": 4,
-          "pf": 527,
-          "ps": 457
-        },
-        {
-          "posizione": 4,
-          "squadra": "DI. PO. VIMERCATE",
-          "punti": 6,
-          "giocate": 8,
-          "vinte": 3,
-          "perse": 5,
-          "pf": 452,
-          "ps": 468
-        },
-        {
-          "posizione": 5,
-          "squadra": "PALL. AURORA 1966 TREZZO",
-          "punti": 6,
-          "giocate": 8,
-          "vinte": 3,
-          "perse": 5,
-          "pf": 446,
-          "ps": 590
-        },
-        {
-          "posizione": 6,
-          "squadra": "FORTITUDO BUSNAGO",
-          "punti": 0,
-          "giocate": 8,
-          "vinte": 0,
-          "perse": 8,
-          "pf": 319,
-          "ps": 621
-        }
-      ]
-    },
-    {
-      "girone": "L",
-      "area": "Lecco e Como",
-      "comitato": "PVA",
-      "fip_id": 85651,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85651&codice_ar=0&giornata=5",
-      "teams": [
-        {
-          "posizione": 1,
-          "squadra": "LE BOCCE CASA DELLA GIOVENTU'",
-          "punti": 12,
-          "giocate": 6,
-          "vinte": 6,
-          "perse": 0,
-          "pf": 544,
-          "ps": 280
-        },
-        {
-          "posizione": 2,
-          "squadra": "PALLACANESTRO CANTU'",
-          "punti": 8,
-          "giocate": 5,
-          "vinte": 4,
-          "perse": 1,
-          "pf": 411,
-          "ps": 272
-        },
-        {
-          "posizione": 3,
-          "squadra": "BASKET COSTA",
-          "punti": 6,
-          "giocate": 6,
-          "vinte": 3,
-          "perse": 3,
-          "pf": 434,
-          "ps": 449
-        },
-        {
-          "posizione": 4,
-          "squadra": "PALLACANESTRO ALBAVILLA",
-          "punti": 2,
-          "giocate": 6,
-          "vinte": 1,
-          "perse": 5,
-          "pf": 291,
-          "ps": 454
-        },
-        {
-          "posizione": 5,
-          "squadra": "PALLACANESTRO CABIATE",
-          "punti": 0,
-          "giocate": 5,
-          "vinte": 0,
-          "perse": 5,
-          "pf": 227,
-          "ps": 452
-        }
-      ]
-    },
-    {
-      "girone": "G",
-      "area": "Bergamo",
-      "comitato": "PBG",
-      "fip_id": 85646,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85646&codice_ar=0&giornata=5",
-      "teams": [
-        {
-          "posizione": 1,
-          "squadra": "SERIANA BK 75",
-          "punti": 12,
-          "giocate": 6,
-          "vinte": 6,
-          "perse": 0,
-          "pf": 567,
-          "ps": 298
-        },
-        {
-          "posizione": 2,
-          "squadra": "LUSSANA BERGAMO",
-          "punti": 8,
-          "giocate": 6,
-          "vinte": 4,
-          "perse": 2,
-          "pf": 420,
-          "ps": 394
-        },
-        {
-          "posizione": 3,
-          "squadra": "VIRTUS PALL. GORLE",
-          "punti": 6,
-          "giocate": 6,
-          "vinte": 3,
-          "perse": 3,
-          "pf": 423,
-          "ps": 420
-        },
-        {
-          "posizione": 4,
-          "squadra": "PALAVAL BASKET 2004",
-          "punti": 4,
-          "giocate": 7,
-          "vinte": 2,
-          "perse": 5,
-          "pf": 433,
-          "ps": 549
-        },
-        {
-          "posizione": 5,
-          "squadra": "EXCELSIOR BERGAMO",
-          "punti": 2,
-          "giocate": 7,
-          "vinte": 1,
-          "perse": 6,
-          "pf": 400,
-          "ps": 582
-        }
-      ]
-    },
-    {
-      "girone": "M",
-      "area": "Como e hinterland",
-      "comitato": "PVA",
-      "fip_id": 85652,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85652&codice_ar=0&giornata=5",
-      "teams": [
-        {
-          "posizione": 1,
-          "squadra": "ESSETECH VIRTUS CERMENATE",
-          "punti": 14,
-          "giocate": 8,
-          "vinte": 7,
-          "perse": 1,
-          "pf": 600,
-          "ps": 344
-        },
-        {
-          "posizione": 2,
-          "squadra": "AMICI DELLA PALL. VARESE",
-          "punti": 12,
-          "giocate": 8,
-          "vinte": 6,
-          "perse": 2,
-          "pf": 532,
-          "ps": 410
-        },
-        {
-          "posizione": 3,
-          "squadra": "INDIPENDENTE APPIANO",
-          "punti": 8,
-          "giocate": 7,
-          "vinte": 4,
-          "perse": 3,
-          "pf": 513,
-          "ps": 441
-        },
-        {
-          "posizione": 4,
-          "squadra": "BLACKCOURTH BK CUCCIAGO BULLS",
-          "punti": 8,
-          "giocate": 8,
-          "vinte": 4,
-          "perse": 4,
-          "pf": 440,
-          "ps": 397
-        },
-        {
-          "posizione": 5,
-          "squadra": "G.S. VILLAGUARDIA",
-          "punti": 4,
-          "giocate": 8,
-          "vinte": 2,
-          "perse": 6,
-          "pf": 351,
-          "ps": 521
-        },
-        {
-          "posizione": 6,
-          "squadra": "LARIO ACADEMY",
-          "punti": 0,
-          "giocate": 7,
-          "vinte": 0,
-          "perse": 7,
-          "pf": 228,
-          "ps": 551
-        }
-      ]
-    },
     {
       "girone": "F",
       "area": "Bassa Bergamasca e Adda",
       "comitato": "PBG",
       "fip_id": 85645,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85645&codice_ar=0&giornata=5",
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85645&codice_ar=0&giornata=5",
       "teams": [
         {
           "posizione": 1,
@@ -391,11 +74,267 @@
       ]
     },
     {
+      "girone": "G",
+      "area": "Bergamo",
+      "comitato": "PBG",
+      "fip_id": 85646,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85646&codice_ar=0&giornata=5",
+      "teams": [
+        {
+          "posizione": 1,
+          "squadra": "SERIANA BK 75",
+          "punti": 12,
+          "giocate": 6,
+          "vinte": 6,
+          "perse": 0,
+          "pf": 567,
+          "ps": 298
+        },
+        {
+          "posizione": 2,
+          "squadra": "Lussana Bergamo",
+          "punti": 8,
+          "giocate": 6,
+          "vinte": 4,
+          "perse": 2,
+          "pf": 420,
+          "ps": 394
+        },
+        {
+          "posizione": 3,
+          "squadra": "VIRTUS PALL. GORLE",
+          "punti": 6,
+          "giocate": 6,
+          "vinte": 3,
+          "perse": 3,
+          "pf": 423,
+          "ps": 420
+        },
+        {
+          "posizione": 4,
+          "squadra": "PALAVAL BASKET 2004",
+          "punti": 4,
+          "giocate": 7,
+          "vinte": 2,
+          "perse": 5,
+          "pf": 433,
+          "ps": 549
+        },
+        {
+          "posizione": 5,
+          "squadra": "EXCELSIOR BERGAMO",
+          "punti": 2,
+          "giocate": 7,
+          "vinte": 1,
+          "perse": 6,
+          "pf": 400,
+          "ps": 582
+        }
+      ]
+    },
+    {
+      "girone": "H",
+      "area": "Meratese e Adda",
+      "comitato": "PBG",
+      "fip_id": 85647,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85647&codice_ar=0&giornata=5",
+      "teams": [
+        {
+          "posizione": 1,
+          "squadra": "GRUPPO SPORTIVO BONATE SOTTO",
+          "punti": 16,
+          "giocate": 8,
+          "vinte": 8,
+          "perse": 0,
+          "pf": 687,
+          "ps": 381
+        },
+        {
+          "posizione": 2,
+          "squadra": "RHINOS ROBBIATE",
+          "punti": 12,
+          "giocate": 8,
+          "vinte": 6,
+          "perse": 2,
+          "pf": 529,
+          "ps": 443
+        },
+        {
+          "posizione": 3,
+          "squadra": "CALUSCHESE BASKET",
+          "punti": 8,
+          "giocate": 8,
+          "vinte": 4,
+          "perse": 4,
+          "pf": 527,
+          "ps": 457
+        },
+        {
+          "posizione": 4,
+          "squadra": "DI. PO. VIMERCATE",
+          "punti": 6,
+          "giocate": 8,
+          "vinte": 3,
+          "perse": 5,
+          "pf": 452,
+          "ps": 468
+        },
+        {
+          "posizione": 5,
+          "squadra": "PALL. AURORA 1966 TREZZO",
+          "punti": 6,
+          "giocate": 8,
+          "vinte": 3,
+          "perse": 5,
+          "pf": 446,
+          "ps": 590
+        },
+        {
+          "posizione": 6,
+          "squadra": "FORTITUDO BUSNAGO",
+          "punti": 0,
+          "giocate": 8,
+          "vinte": 0,
+          "perse": 8,
+          "pf": 319,
+          "ps": 621
+        }
+      ]
+    },
+    {
+      "girone": "I",
+      "area": "Sondrio e Lecco",
+      "comitato": "PBG",
+      "fip_id": 85648,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5",
+      "teams": [
+        {
+          "posizione": 1,
+          "squadra": "G.S. GIOVANILE CIVATESE",
+          "punti": 16,
+          "giocate": 8,
+          "vinte": 8,
+          "perse": 0,
+          "pf": 754,
+          "ps": 342
+        },
+        {
+          "posizione": 2,
+          "squadra": "Zetabi srl MORBEGNO 70",
+          "punti": 8,
+          "giocate": 7,
+          "vinte": 4,
+          "perse": 3,
+          "pf": 440,
+          "ps": 490
+        },
+        {
+          "posizione": 3,
+          "squadra": "CARPE DIEM BASKET",
+          "punti": 6,
+          "giocate": 7,
+          "vinte": 3,
+          "perse": 4,
+          "pf": 441,
+          "ps": 414
+        },
+        {
+          "posizione": 4,
+          "squadra": "BASKET LECCO",
+          "punti": 4,
+          "giocate": 8,
+          "vinte": 2,
+          "perse": 6,
+          "pf": 405,
+          "ps": 586
+        },
+        {
+          "posizione": 5,
+          "squadra": "BASKET CLUB TIRANO",
+          "punti": 2,
+          "giocate": 6,
+          "vinte": 1,
+          "perse": 5,
+          "pf": 262,
+          "ps": 470
+        }
+      ]
+    },
+    {
+      "girone": "J",
+      "area": "Monza e Brianza",
+      "comitato": "PBG",
+      "fip_id": 85649,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85649&codice_ar=0&giornata=5",
+      "teams": [
+        {
+          "posizione": 1,
+          "squadra": "PALL. MONZA FORTI E LIBERI ner",
+          "punti": 14,
+          "giocate": 8,
+          "vinte": 7,
+          "perse": 1,
+          "pf": 671,
+          "ps": 371
+        },
+        {
+          "posizione": 2,
+          "squadra": "CSA AGRATE BRIANZA",
+          "punti": 12,
+          "giocate": 8,
+          "vinte": 6,
+          "perse": 2,
+          "pf": 510,
+          "ps": 457
+        },
+        {
+          "posizione": 3,
+          "squadra": "SDI BASKET BRUGHERIO",
+          "punti": 12,
+          "giocate": 8,
+          "vinte": 6,
+          "perse": 2,
+          "pf": 447,
+          "ps": 337
+        },
+        {
+          "posizione": 4,
+          "squadra": "ASA CINISELLO",
+          "punti": 6,
+          "giocate": 7,
+          "vinte": 3,
+          "perse": 4,
+          "pf": 371,
+          "ps": 402
+        },
+        {
+          "posizione": 5,
+          "squadra": "PALL. MONZA FORTI E LIBERI bia",
+          "punti": 2,
+          "giocate": 7,
+          "vinte": 1,
+          "perse": 6,
+          "pf": 265,
+          "ps": 467
+        },
+        {
+          "posizione": 6,
+          "squadra": "ASD MB501",
+          "punti": 0,
+          "giocate": 8,
+          "vinte": 0,
+          "perse": 8,
+          "pf": 368,
+          "ps": 598
+        }
+      ]
+    },
+    {
       "girone": "K",
       "area": "Brianza",
       "comitato": "PBG",
       "fip_id": 85650,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85650&codice_ar=0&giornata=5",
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85650&codice_ar=0&giornata=5",
       "teams": [
         {
           "posizione": 1,
@@ -409,7 +348,7 @@
         },
         {
           "posizione": 2,
-          "squadra": "Rimadesio AURORA DESIO 94",
+          "squadra": "Rimadesio AURORA",
           "punti": 12,
           "giocate": 8,
           "vinte": 6,
@@ -460,71 +399,130 @@
       ]
     },
     {
-      "girone": "J",
-      "area": "Monza e Brianza",
-      "comitato": "PBG",
-      "fip_id": 85649,
-      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85649&codice_ar=0&giornata=5",
+      "girone": "L",
+      "area": "Lecco e Como",
+      "comitato": "PVA",
+      "fip_id": 85651,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85651&codice_ar=0&giornata=5",
       "teams": [
         {
           "posizione": 1,
-          "squadra": "PALL. MONZA FORTI E LIBERI nero",
+          "squadra": "LE BOCCE CASA DELLA GIOVENTU'",
+          "punti": 12,
+          "giocate": 6,
+          "vinte": 6,
+          "perse": 0,
+          "pf": 544,
+          "ps": 280
+        },
+        {
+          "posizione": 2,
+          "squadra": "PALLACANESTRO CANTU'",
+          "punti": 8,
+          "giocate": 5,
+          "vinte": 4,
+          "perse": 1,
+          "pf": 411,
+          "ps": 272
+        },
+        {
+          "posizione": 3,
+          "squadra": "BASKET COSTA",
+          "punti": 6,
+          "giocate": 6,
+          "vinte": 3,
+          "perse": 3,
+          "pf": 434,
+          "ps": 449
+        },
+        {
+          "posizione": 4,
+          "squadra": "Pallacanestro Albavilla",
+          "punti": 2,
+          "giocate": 6,
+          "vinte": 1,
+          "perse": 5,
+          "pf": 291,
+          "ps": 454
+        },
+        {
+          "posizione": 5,
+          "squadra": "PALLACANESTRO CABIATE",
+          "punti": 0,
+          "giocate": 5,
+          "vinte": 0,
+          "perse": 5,
+          "pf": 227,
+          "ps": 452
+        }
+      ]
+    },
+    {
+      "girone": "M",
+      "area": "Como e hinterland",
+      "comitato": "PVA",
+      "fip_id": 85652,
+      "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85652&codice_ar=0&giornata=5",
+      "teams": [
+        {
+          "posizione": 1,
+          "squadra": "ESSETECH VIRTUS CERMENATE",
           "punti": 14,
           "giocate": 8,
           "vinte": 7,
           "perse": 1,
-          "pf": 671,
-          "ps": 371
+          "pf": 600,
+          "ps": 344
         },
         {
           "posizione": 2,
-          "squadra": "CSA AGRATE BRIANZA",
+          "squadra": "AMICI DELLA PALL. VARESE",
           "punti": 12,
           "giocate": 8,
           "vinte": 6,
           "perse": 2,
-          "pf": 510,
-          "ps": 457
+          "pf": 532,
+          "ps": 410
         },
         {
           "posizione": 3,
-          "squadra": "SDI BASKET BRUGHERIO",
-          "punti": 12,
-          "giocate": 8,
-          "vinte": 6,
-          "perse": 2,
-          "pf": 447,
-          "ps": 337
+          "squadra": "INDIPENDENTE APPIANO",
+          "punti": 8,
+          "giocate": 7,
+          "vinte": 4,
+          "perse": 3,
+          "pf": 513,
+          "ps": 441
         },
         {
           "posizione": 4,
-          "squadra": "ASA CINISELLO",
-          "punti": 6,
-          "giocate": 7,
-          "vinte": 3,
+          "squadra": "BLACKCOURTH BK CUCCIAGO BULLS",
+          "punti": 8,
+          "giocate": 8,
+          "vinte": 4,
           "perse": 4,
-          "pf": 371,
-          "ps": 402
+          "pf": 440,
+          "ps": 397
         },
         {
           "posizione": 5,
-          "squadra": "PALL. MONZA FORTI E LIBERI bianco",
-          "punti": 2,
-          "giocate": 7,
-          "vinte": 1,
+          "squadra": "G.S. VILLAGUARDIA",
+          "punti": 4,
+          "giocate": 8,
+          "vinte": 2,
           "perse": 6,
-          "pf": 265,
-          "ps": 467
+          "pf": 351,
+          "ps": 521
         },
         {
           "posizione": 6,
-          "squadra": "ASD MB501",
+          "squadra": "LARIO ACADEMY",
           "punti": 0,
-          "giocate": 8,
+          "giocate": 7,
           "vinte": 0,
-          "perse": 8,
-          "pf": 368,
-          "ps": 598
+          "perse": 7,
+          "pf": 228,
+          "ps": 551
         }
       ]
     }
