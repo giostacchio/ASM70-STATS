@@ -1,6 +1,12 @@
 name: Classifiche FIP U14 - Gironi F-M
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/classifiche-gironi-fip-u14.yml'
+      - 'scripts/update_fip_gironi_u14.py'
+      - 'scripts/test_fip_gironi_u14.py'
   schedule:
     # Quattro controlli al giorno, separati dal controllo del nostro girone I.
     - cron: '47 2,8,14,20 * * *'
