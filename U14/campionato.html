@@ -11,6 +11,7 @@
 header{background:linear-gradient(135deg,#102b41,#23536b);color:white;padding:28px 18px}.inner,main{max-width:1220px;margin:auto}.back{display:inline-block;color:#d4fcf0;font-weight:800;text-decoration:none;margin-bottom:12px}.back:hover{text-decoration:underline}
 .kicker{text-transform:uppercase;letter-spacing:.1em;color:#9be9d7;font-weight:900;font-size:.81rem}h1{font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.15;margin:7px 0 11px}h2{font-size:1.36rem;margin:0 0 11px}h3{font-size:1.06rem;margin:15px 0 7px}p{margin:8px 0}.lead{max-width:860px;color:#dfedf2}
 .stamp{margin-top:15px;display:inline-block;background:#b8f5e4;color:#075b50;border-radius:20px;padding:7px 13px;font-size:.8rem;font-weight:850}
+.sync-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:15px}.sync-tools .stamp{margin-top:0}.sync-tools button{background:#d7fbf0;color:#064e49;border:1px solid #9de6d2;font-size:.86rem;min-height:39px}.sync-tools button:hover{background:#fff}.sync-feedback{font-size:.8rem;margin-top:8px;color:#dcf2f4;min-height:20px}
 main{padding:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric{border:1px solid #c5dbe5;background:#fff;border-radius:14px;padding:14px 12px}.metric b{display:block;color:#036d73;font-size:1.8rem;line-height:1.1}.metric span{display:block;color:#5a7584;font-size:.81rem;font-weight:650;margin-top:3px}
 .notice{background:#fff8e6;border-left:5px solid #be8930;padding:13px 15px;border-radius:9px;margin:12px 0 17px}.notice.good{background:#ebfaf4;border-color:#04927a}
 .layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(340px,.78fr);gap:16px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 6px #1638510a;padding:17px;margin-bottom:16px;min-width:0}
@@ -31,7 +32,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="kicker">ZetaBi Morbegno 70 · Under 14 regionale maschile</div>
 <h1>Classifiche vere FIP e possibili avversarie Silver</h1>
 <p class="lead">Le classifiche dei gironi F–M vengono sincronizzate dal portale FIP quattro volte al giorno. Punti, gare, vittorie, sconfitte e canestri sono ufficiali; le possibili avversarie Silver sono una simulazione, non un sorteggio FIP.</p>
-<span class="stamp" id="sync-stamp">CARICAMENTO AGGIORNAMENTO FIP…</span>
+<div class="sync-tools"><span class="stamp" id="sync-stamp">CARICAMENTO AGGIORNAMENTO FIP…</span><button type="button" id="refresh-fip" aria-label="Ricarica le ultime classifiche FIP pubblicate">↻ Ricarica dati</button></div><div class="sync-feedback" id="refresh-feedback" role="status" aria-live="polite">Controllo dell’ultima copia pubblicata…</div>
 </div></header>
 <main>
 <div class="cards">
@@ -198,7 +199,13 @@ function updateQualification(){
   ?`<b>Qualificazione Silver matematica.</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). Almeno due inseguitrici non possono più raggiungerci: la Silver è assicurata, il piazzamento definitivo resta da stabilire.`
   :`<b>Situazione del girone I:</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). La qualificazione matematica va ancora verificata con gli scontri e le gare rimaste.`;
 }
-async function syncFromFipArchive(){
+let archiveTimestampLoaded=null;
+async function syncFromFipArchive(manual=false){
+ const refreshButton=$('refresh-fip');
+ if(refreshButton.disabled)return;
+ refreshButton.disabled=true;
+ refreshButton.textContent='↻ Verifica in corso…';
+ $('refresh-feedback').textContent=manual?'Cerco l’ultima copia pubblicata su ASM70…':'Caricamento delle classifiche FIP…';
  try{
   const response=await fetch('./classifiche-gironi-fip.json?rev='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw Error('HTTP '+response.status);
@@ -219,20 +226,32 @@ async function syncFromFipArchive(){
   const date=new Date(data.updated_at),hours=(Date.now()-date.getTime())/3600000;
   if(!Number.isFinite(hours))throw Error('Data aggiornamento non valida');
   const fmt=date.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'});
-  const delayed=hours>36;
+  const delayed=hours>12;
   $('sync-stamp').textContent=data.seed?'📌 FOTOGRAFIA FIP · 1 DICEMBRE 2026':(delayed?'⚠ DATI DA VERIFICARE · ':'FIP SINCRONIZZATA · ')+fmt;
   $('sync-message').innerHTML=data.seed
    ?`<b>Primo avvio:</b> questa è la fotografia delle classifiche FIP del 1 dicembre 2026. La sincronizzazione automatica sostituirà questi dati dopo il primo controllo riuscito; nel frattempo puoi consultare i link FIP ufficiali.`
    :delayed
    ?`<b>Attenzione:</b> l'ultimo controllo valido risale al ${esc(fmt)}. I risultati potrebbero essere cambiati; verifica il collegamento al portale FIP del singolo girone.`
    :`<b>Sincronizzazione attiva:</b> l'ultima verifica completa FIP è del ${esc(fmt)}. Il controllo automatico è previsto quattro volte al giorno; se FIP non risponde, conserviamo l'ultima copia valida.`;
+  const newCopy=archiveTimestampLoaded!==null&&archiveTimestampLoaded!==data.updated_at;
+  archiveTimestampLoaded=data.updated_at;
+  const checkedAt=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+  $('refresh-feedback').textContent=manual
+   ?'Controllo dal sito alle '+checkedAt+': '+(newCopy?'nuova copia FIP caricata.':'nessuna copia FIP più recente disponibile.')
+   :'Archivio consultato alle '+checkedAt+' · data FIP indicata qui sopra.';
+  $('sync-message').insertAdjacentHTML('beforeend','<p class="sub">Il pulsante «Ricarica dati» legge subito la copia pubblicata sul sito; non avvia una nuova interrogazione al portale FIP. Per forzare il recupero ufficiale puoi <a target="_blank" rel="noopener noreferrer" href="https://github.com/giostacchio/ASM70-STATS/actions/workflows/classifiche-gironi-fip-u14.yml">eseguire il controllo da GitHub Actions</a> (accesso del proprietario, comando «Run workflow»).</p>');
   updateQualification();state.chosen=state.chosen.filter(k=>k!==MINE);renderSummary();render();
  }catch(error){
   $('sync-stamp').textContent='⚠ FOTOGRAFIA LOCALE · 1 DICEMBRE 2026';
   $('sync-message').innerHTML='<b>Sincronizzazione non disponibile.</b> Stai vedendo la fotografia del 1 dicembre 2026 inclusa nella pagina. Apri i link FIP sotto ogni girone per la classifica corrente.';
+  $('refresh-feedback').textContent='Non riesco a leggere il server. Riprova o apri le classifiche sul sito FIP.';
   console.warn('Archivio FIP non disponibile:',error);
+ }finally{
+  refreshButton.disabled=false;
+  refreshButton.textContent='↻ Ricarica dati';
  }
 }
+$('refresh-fip').addEventListener('click',()=>syncFromFipArchive(true));
 updateQualification();renderSummary();render();syncFromFipArchive();
 </script>
 </body>
