@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-01T09:25:29+00:00",
+  "updated_at": "2026-12-02T06:35:47+00:00",
   "groups": [
     {
       "girone": "F",
@@ -300,22 +300,22 @@
         {
           "posizione": 4,
           "squadra": "ASA CINISELLO",
-          "punti": 6,
-          "giocate": 7,
-          "vinte": 3,
+          "punti": 8,
+          "giocate": 8,
+          "vinte": 4,
           "perse": 4,
-          "pf": 371,
-          "ps": 402
+          "pf": 427,
+          "ps": 445
         },
         {
           "posizione": 5,
           "squadra": "PALL. MONZA FORTI E LIBERI bia",
           "punti": 2,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 1,
-          "perse": 6,
-          "pf": 265,
-          "ps": 467
+          "perse": 7,
+          "pf": 308,
+          "ps": 523
         },
         {
           "posizione": 6,
@@ -429,11 +429,11 @@
           "posizione": 3,
           "squadra": "BASKET COSTA",
           "punti": 6,
-          "giocate": 6,
+          "giocate": 7,
           "vinte": 3,
-          "perse": 3,
-          "pf": 434,
-          "ps": 449
+          "perse": 4,
+          "pf": 510,
+          "ps": 530
         },
         {
           "posizione": 4,
@@ -448,12 +448,12 @@
         {
           "posizione": 5,
           "squadra": "PALLACANESTRO CABIATE",
-          "punti": 0,
-          "giocate": 5,
-          "vinte": 0,
+          "punti": 2,
+          "giocate": 6,
+          "vinte": 1,
           "perse": 5,
-          "pf": 227,
-          "ps": 452
+          "pf": 308,
+          "ps": 528
         }
       ]
     },
@@ -487,12 +487,12 @@
         {
           "posizione": 3,
           "squadra": "INDIPENDENTE APPIANO",
-          "punti": 8,
-          "giocate": 7,
-          "vinte": 4,
+          "punti": 10,
+          "giocate": 8,
+          "vinte": 5,
           "perse": 3,
-          "pf": 513,
-          "ps": 441
+          "pf": 621,
+          "ps": 469
         },
         {
           "posizione": 4,
@@ -518,11 +518,11 @@
           "posizione": 6,
           "squadra": "LARIO ACADEMY",
           "punti": 0,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 0,
-          "perse": 7,
-          "pf": 228,
-          "ps": 551
+          "perse": 8,
+          "pf": 256,
+          "ps": 659
         }
       ]
     }
