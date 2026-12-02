@@ -115,17 +115,9 @@ def main():
         "updated_at": now.isoformat(timespec="seconds"),
         "groups": groups,
     }
-    if OUT.exists():
-        previous = json.loads(OUT.read_text(encoding="utf-8"))
-        if previous.get("groups") == groups and not previous.get("seed"):
-            checked = previous.get("updated_at")
-            try:
-                age = now - datetime.fromisoformat(checked.replace("Z", "+00:00"))
-                if age.total_seconds() < 12 * 3600:
-                    print("Classifiche invariate; copia già verificata di recente")
-                    return
-            except (TypeError, AttributeError, ValueError):
-                pass
+    # Registra sempre l'ora di ciascuna verifica COMPLETA: anche senza
+    # variazioni in classifica, il sito deve mostrare un controllo recente.
+    # Questa scrittura avviene solo dopo otto letture FIP tutte valide.
     # Scrive soltanto dopo che tutti gli otto gironi sono stati verificati.
     OUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Sincronizzazione FIP completata:", OUT)
