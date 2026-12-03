@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-02T12:41:52+00:00",
+  "updated_at": "2026-12-03T16:54:16+00:00",
   "groups": [
     {
       "girone": "F",
@@ -24,22 +24,22 @@
         {
           "posizione": 2,
           "squadra": "VISCONTI BRIGNANO",
-          "punti": 10,
-          "giocate": 7,
-          "vinte": 5,
+          "punti": 12,
+          "giocate": 8,
+          "vinte": 6,
           "perse": 2,
-          "pf": 460,
-          "ps": 351
+          "pf": 518,
+          "ps": 407
         },
         {
           "posizione": 3,
           "squadra": "FORZE VIVE INZAGO",
           "punti": 10,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 5,
-          "perse": 2,
-          "pf": 514,
-          "ps": 484
+          "perse": 3,
+          "pf": 570,
+          "ps": 542
         },
         {
           "posizione": 4,
@@ -54,22 +54,22 @@
         {
           "posizione": 5,
           "squadra": "NPdA CASSANO D'ADDA",
-          "punti": 2,
-          "giocate": 7,
-          "vinte": 1,
+          "punti": 4,
+          "giocate": 8,
+          "vinte": 2,
           "perse": 6,
-          "pf": 385,
-          "ps": 601
+          "pf": 435,
+          "ps": 640
         },
         {
           "posizione": 6,
           "squadra": "GRUPPO BK COLOGNO AL SERIO",
           "punti": 0,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 0,
-          "perse": 7,
-          "pf": 268,
-          "ps": 615
+          "perse": 8,
+          "pf": 307,
+          "ps": 665
         }
       ]
     },
@@ -83,12 +83,12 @@
         {
           "posizione": 1,
           "squadra": "SERIANA BK 75",
-          "punti": 12,
-          "giocate": 6,
-          "vinte": 6,
+          "punti": 14,
+          "giocate": 7,
+          "vinte": 7,
           "perse": 0,
-          "pf": 567,
-          "ps": 298
+          "pf": 657,
+          "ps": 358
         },
         {
           "posizione": 2,
@@ -104,11 +104,11 @@
           "posizione": 3,
           "squadra": "VIRTUS PALL. GORLE",
           "punti": 6,
-          "giocate": 6,
+          "giocate": 7,
           "vinte": 3,
-          "perse": 3,
-          "pf": 423,
-          "ps": 420
+          "perse": 4,
+          "pf": 483,
+          "ps": 510
         },
         {
           "posizione": 4,
@@ -409,21 +409,21 @@
           "posizione": 1,
           "squadra": "LE BOCCE CASA DELLA GIOVENTU'",
           "punti": 12,
-          "giocate": 6,
+          "giocate": 7,
           "vinte": 6,
-          "perse": 0,
-          "pf": 544,
-          "ps": 280
+          "perse": 1,
+          "pf": 602,
+          "ps": 349
         },
         {
           "posizione": 2,
           "squadra": "PALLACANESTRO CANTU'",
-          "punti": 8,
-          "giocate": 5,
-          "vinte": 4,
+          "punti": 10,
+          "giocate": 6,
+          "vinte": 5,
           "perse": 1,
-          "pf": 411,
-          "ps": 272
+          "pf": 480,
+          "ps": 330
         },
         {
           "posizione": 3,
