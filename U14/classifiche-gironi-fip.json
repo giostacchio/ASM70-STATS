@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-03T16:54:16+00:00",
+  "updated_at": "2026-12-04T10:26:06+00:00",
   "groups": [
     {
       "girone": "F",
@@ -153,21 +153,21 @@
           "posizione": 2,
           "squadra": "RHINOS ROBBIATE",
           "punti": 12,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 6,
-          "perse": 2,
-          "pf": 529,
-          "ps": 443
+          "perse": 3,
+          "pf": 590,
+          "ps": 524
         },
         {
           "posizione": 3,
           "squadra": "CALUSCHESE BASKET",
-          "punti": 8,
-          "giocate": 8,
-          "vinte": 4,
+          "punti": 10,
+          "giocate": 9,
+          "vinte": 5,
           "perse": 4,
-          "pf": 527,
-          "ps": 457
+          "pf": 608,
+          "ps": 518
         },
         {
           "posizione": 4,
