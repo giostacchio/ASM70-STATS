@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-04T22:11:46+00:00",
+  "updated_at": "2026-12-05T11:11:59+00:00",
   "groups": [
     {
       "girone": "F",
@@ -309,23 +309,23 @@
         },
         {
           "posizione": 5,
-          "squadra": "PALL. MONZA FORTI E LIBERI bia",
+          "squadra": "ASD MB501",
           "punti": 2,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 1,
-          "perse": 7,
-          "pf": 308,
-          "ps": 523
+          "perse": 8,
+          "pf": 416,
+          "ps": 638
         },
         {
           "posizione": 6,
-          "squadra": "ASD MB501",
-          "punti": 0,
-          "giocate": 8,
-          "vinte": 0,
+          "squadra": "PALL. MONZA FORTI E LIBERI bia",
+          "punti": 2,
+          "giocate": 9,
+          "vinte": 1,
           "perse": 8,
-          "pf": 368,
-          "ps": 598
+          "pf": 348,
+          "ps": 571
         }
       ]
     },
