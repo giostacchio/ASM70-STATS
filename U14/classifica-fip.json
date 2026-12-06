@@ -2,7 +2,7 @@
   "source": "FIP",
   "girone": "Under 14 Maschile Regionale - Girone I",
   "url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S/M&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5",
-  "updated_at": "2026-12-01T05:49:57+00:00",
+  "updated_at": "2026-12-06T07:39:49+00:00",
   "teams": [
     {
       "posizione": 1,
@@ -27,12 +27,12 @@
     {
       "posizione": 3,
       "squadra": "CARPE DIEM BASKET",
-      "punti": 6,
-      "giocate": 7,
-      "vinte": 3,
+      "punti": 8,
+      "giocate": 8,
+      "vinte": 4,
       "perse": 4,
-      "pf": 441,
-      "ps": 414
+      "pf": 523,
+      "ps": 472
     },
     {
       "posizione": 4,
@@ -48,11 +48,11 @@
       "posizione": 5,
       "squadra": "BASKET CLUB TIRANO",
       "punti": 2,
-      "giocate": 6,
+      "giocate": 7,
       "vinte": 1,
-      "perse": 5,
-      "pf": 262,
-      "ps": 470
+      "perse": 6,
+      "pf": 320,
+      "ps": 552
     }
   ]
 }
