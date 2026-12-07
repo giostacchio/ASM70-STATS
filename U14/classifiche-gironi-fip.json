@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-06T22:05:02+00:00",
+  "updated_at": "2026-12-07T12:08:01+00:00",
   "groups": [
     {
       "girone": "F",
@@ -44,12 +44,12 @@
         {
           "posizione": 4,
           "squadra": "SCUOLA BASKET TREVIGLIO",
-          "punti": 6,
-          "giocate": 8,
-          "vinte": 3,
+          "punti": 8,
+          "giocate": 9,
+          "vinte": 4,
           "perse": 5,
-          "pf": 503,
-          "ps": 583
+          "pf": 600,
+          "ps": 633
         },
         {
           "posizione": 5,
@@ -65,11 +65,11 @@
           "posizione": 6,
           "squadra": "GRUPPO BK COLOGNO AL SERIO",
           "punti": 0,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 0,
-          "perse": 8,
-          "pf": 307,
-          "ps": 665
+          "perse": 9,
+          "pf": 357,
+          "ps": 762
         }
       ]
     },
