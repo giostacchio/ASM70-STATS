@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-08T20:52:42+00:00",
+  "updated_at": "2026-12-09T15:31:23+00:00",
   "groups": [
     {
       "girone": "F",
@@ -151,6 +151,16 @@
         },
         {
           "posizione": 2,
+          "squadra": "CALUSCHESE BASKET",
+          "punti": 12,
+          "giocate": 10,
+          "vinte": 6,
+          "perse": 4,
+          "pf": 690,
+          "ps": 565
+        },
+        {
+          "posizione": 3,
           "squadra": "RHINOS ROBBIATE",
           "punti": 12,
           "giocate": 9,
@@ -158,16 +168,6 @@
           "perse": 3,
           "pf": 590,
           "ps": 524
-        },
-        {
-          "posizione": 3,
-          "squadra": "CALUSCHESE BASKET",
-          "punti": 10,
-          "giocate": 9,
-          "vinte": 5,
-          "perse": 4,
-          "pf": 608,
-          "ps": 518
         },
         {
           "posizione": 4,
@@ -183,11 +183,11 @@
           "posizione": 5,
           "squadra": "PALL. AURORA 1966 TREZZO",
           "punti": 6,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 3,
-          "perse": 6,
-          "pf": 486,
-          "ps": 674
+          "perse": 7,
+          "pf": 533,
+          "ps": 756
         },
         {
           "posizione": 6,
@@ -339,12 +339,12 @@
         {
           "posizione": 1,
           "squadra": "PALL. LISSONE",
-          "punti": 14,
-          "giocate": 8,
-          "vinte": 7,
+          "punti": 16,
+          "giocate": 9,
+          "vinte": 8,
           "perse": 1,
-          "pf": 545,
-          "ps": 421
+          "pf": 623,
+          "ps": 441
         },
         {
           "posizione": 2,
@@ -360,11 +360,11 @@
           "posizione": 3,
           "squadra": "INCANET BK CESANO SEVESO",
           "punti": 8,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 4,
-          "perse": 4,
-          "pf": 446,
-          "ps": 488
+          "perse": 5,
+          "pf": 466,
+          "ps": 566
         },
         {
           "posizione": 4,
