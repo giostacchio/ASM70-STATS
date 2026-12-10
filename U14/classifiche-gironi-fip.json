@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-09T15:31:23+00:00",
+  "updated_at": "2026-12-10T09:02:31+00:00",
   "groups": [
     {
       "girone": "F",
@@ -349,12 +349,12 @@
         {
           "posizione": 2,
           "squadra": "Rimadesio AURORA",
-          "punti": 12,
-          "giocate": 9,
-          "vinte": 6,
+          "punti": 14,
+          "giocate": 10,
+          "vinte": 7,
           "perse": 3,
-          "pf": 655,
-          "ps": 572
+          "pf": 742,
+          "ps": 629
         },
         {
           "posizione": 3,
@@ -380,11 +380,11 @@
           "posizione": 5,
           "squadra": "Basket Seregno",
           "punti": 6,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 3,
-          "perse": 6,
-          "pf": 457,
-          "ps": 530
+          "perse": 7,
+          "pf": 514,
+          "ps": 617
         },
         {
           "posizione": 6,
