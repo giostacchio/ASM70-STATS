@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-10T09:02:31+00:00",
+  "updated_at": "2026-12-11T07:19:28+00:00",
   "groups": [
     {
       "girone": "F",
@@ -103,22 +103,22 @@
         {
           "posizione": 3,
           "squadra": "VIRTUS PALL. GORLE",
-          "punti": 6,
-          "giocate": 7,
-          "vinte": 3,
+          "punti": 8,
+          "giocate": 8,
+          "vinte": 4,
           "perse": 4,
-          "pf": 483,
-          "ps": 510
+          "pf": 553,
+          "ps": 574
         },
         {
           "posizione": 4,
           "squadra": "PALAVAL BASKET 2004",
           "punti": 4,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 2,
-          "perse": 5,
-          "pf": 433,
-          "ps": 549
+          "perse": 6,
+          "pf": 497,
+          "ps": 619
         },
         {
           "posizione": 5,
@@ -486,23 +486,23 @@
         },
         {
           "posizione": 3,
-          "squadra": "INDIPENDENTE APPIANO",
+          "squadra": "BLACKCOURTH BK CUCCIAGO BULLS",
           "punti": 10,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 5,
-          "perse": 3,
-          "pf": 621,
-          "ps": 469
+          "perse": 4,
+          "pf": 511,
+          "ps": 462
         },
         {
           "posizione": 4,
-          "squadra": "BLACKCOURTH BK CUCCIAGO BULLS",
-          "punti": 8,
-          "giocate": 8,
-          "vinte": 4,
+          "squadra": "INDIPENDENTE APPIANO",
+          "punti": 10,
+          "giocate": 9,
+          "vinte": 5,
           "perse": 4,
-          "pf": 440,
-          "ps": 397
+          "pf": 686,
+          "ps": 540
         },
         {
           "posizione": 5,
