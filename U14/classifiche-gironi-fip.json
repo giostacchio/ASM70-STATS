@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-12T17:22:17+00:00",
+  "updated_at": "2026-12-13T08:53:47+00:00",
   "groups": [
     {
       "girone": "F",
@@ -24,12 +24,12 @@
         {
           "posizione": 2,
           "squadra": "VISCONTI BRIGNANO",
-          "punti": 14,
-          "giocate": 9,
-          "vinte": 7,
+          "punti": 16,
+          "giocate": 10,
+          "vinte": 8,
           "perse": 2,
-          "pf": 582,
-          "ps": 457
+          "pf": 657,
+          "ps": 503
         },
         {
           "posizione": 3,
@@ -55,11 +55,11 @@
           "posizione": 5,
           "squadra": "NPdA CASSANO D'ADDA",
           "punti": 4,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 2,
-          "perse": 7,
-          "pf": 470,
-          "ps": 733
+          "perse": 8,
+          "pf": 516,
+          "ps": 808
         },
         {
           "posizione": 6,
@@ -142,15 +142,25 @@
         {
           "posizione": 1,
           "squadra": "GRUPPO SPORTIVO BONATE SOTTO",
-          "punti": 18,
-          "giocate": 9,
-          "vinte": 9,
+          "punti": 20,
+          "giocate": 10,
+          "vinte": 10,
           "perse": 0,
-          "pf": 805,
-          "ps": 439
+          "pf": 890,
+          "ps": 502
         },
         {
           "posizione": 2,
+          "squadra": "RHINOS ROBBIATE",
+          "punti": 14,
+          "giocate": 10,
+          "vinte": 7,
+          "perse": 3,
+          "pf": 652,
+          "ps": 560
+        },
+        {
+          "posizione": 3,
           "squadra": "CALUSCHESE BASKET",
           "punti": 12,
           "giocate": 10,
@@ -160,24 +170,14 @@
           "ps": 565
         },
         {
-          "posizione": 3,
-          "squadra": "RHINOS ROBBIATE",
-          "punti": 12,
-          "giocate": 9,
-          "vinte": 6,
-          "perse": 3,
-          "pf": 590,
-          "ps": 524
-        },
-        {
           "posizione": 4,
           "squadra": "DI. PO. VIMERCATE",
           "punti": 8,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 4,
-          "perse": 5,
-          "pf": 536,
-          "ps": 508
+          "perse": 6,
+          "pf": 599,
+          "ps": 593
         },
         {
           "posizione": 5,
@@ -193,11 +193,11 @@
           "posizione": 6,
           "squadra": "FORTITUDO BUSNAGO",
           "punti": 0,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 0,
-          "perse": 9,
-          "pf": 377,
-          "ps": 739
+          "perse": 10,
+          "pf": 413,
+          "ps": 801
         }
       ]
     },
@@ -221,12 +221,12 @@
         {
           "posizione": 2,
           "squadra": "Zetabi srl MORBEGNO 70",
-          "punti": 8,
-          "giocate": 7,
-          "vinte": 4,
+          "punti": 10,
+          "giocate": 8,
+          "vinte": 5,
           "perse": 3,
-          "pf": 440,
-          "ps": 490
+          "pf": 536,
+          "ps": 530
         },
         {
           "posizione": 3,
@@ -252,11 +252,11 @@
           "posizione": 5,
           "squadra": "BASKET CLUB TIRANO",
           "punti": 2,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 1,
-          "perse": 6,
-          "pf": 320,
-          "ps": 552
+          "perse": 7,
+          "pf": 360,
+          "ps": 648
         }
       ]
     },
@@ -418,22 +418,22 @@
         {
           "posizione": 2,
           "squadra": "PALLACANESTRO CANTU'",
-          "punti": 10,
-          "giocate": 6,
-          "vinte": 5,
+          "punti": 12,
+          "giocate": 7,
+          "vinte": 6,
           "perse": 1,
-          "pf": 480,
-          "ps": 330
+          "pf": 565,
+          "ps": 390
         },
         {
           "posizione": 3,
           "squadra": "BASKET COSTA",
           "punti": 6,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 3,
-          "perse": 4,
-          "pf": 510,
-          "ps": 530
+          "perse": 5,
+          "pf": 570,
+          "ps": 615
         },
         {
           "posizione": 4,
@@ -477,12 +477,12 @@
         {
           "posizione": 2,
           "squadra": "AMICI DELLA PALL. VARESE",
-          "punti": 12,
-          "giocate": 8,
-          "vinte": 6,
+          "punti": 14,
+          "giocate": 9,
+          "vinte": 7,
           "perse": 2,
-          "pf": 532,
-          "ps": 410
+          "pf": 597,
+          "ps": 435
         },
         {
           "posizione": 3,
@@ -518,11 +518,11 @@
           "posizione": 6,
           "squadra": "LARIO ACADEMY",
           "punti": 0,
-          "giocate": 8,
+          "giocate": 9,
           "vinte": 0,
-          "perse": 8,
-          "pf": 256,
-          "ps": 659
+          "perse": 9,
+          "pf": 281,
+          "ps": 724
         }
       ]
     }
