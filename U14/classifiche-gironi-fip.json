@@ -2,7 +2,7 @@
   "source": "FIP",
   "stagione": "2026/27",
   "fase": "Qualificazione",
-  "updated_at": "2026-12-13T08:53:47+00:00",
+  "updated_at": "2026-12-14T05:20:10+00:00",
   "groups": [
     {
       "girone": "F",
@@ -14,12 +14,12 @@
         {
           "posizione": 1,
           "squadra": "BASKET 86 CARAVAGGIO",
-          "punti": 18,
-          "giocate": 9,
-          "vinte": 9,
+          "punti": 20,
+          "giocate": 10,
+          "vinte": 10,
           "perse": 0,
-          "pf": 879,
-          "ps": 317
+          "pf": 991,
+          "ps": 364
         },
         {
           "posizione": 2,
@@ -34,22 +34,22 @@
         {
           "posizione": 3,
           "squadra": "FORZE VIVE INZAGO",
-          "punti": 10,
-          "giocate": 9,
-          "vinte": 5,
+          "punti": 12,
+          "giocate": 10,
+          "vinte": 6,
           "perse": 4,
-          "pf": 620,
-          "ps": 606
+          "pf": 703,
+          "ps": 661
         },
         {
           "posizione": 4,
           "squadra": "SCUOLA BASKET TREVIGLIO",
           "punti": 8,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 4,
-          "perse": 5,
-          "pf": 600,
-          "ps": 633
+          "perse": 6,
+          "pf": 647,
+          "ps": 745
         },
         {
           "posizione": 5,
@@ -65,11 +65,11 @@
           "posizione": 6,
           "squadra": "GRUPPO BK COLOGNO AL SERIO",
           "punti": 0,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 0,
-          "perse": 9,
-          "pf": 357,
-          "ps": 762
+          "perse": 10,
+          "pf": 412,
+          "ps": 845
         }
       ]
     },
@@ -83,22 +83,22 @@
         {
           "posizione": 1,
           "squadra": "SERIANA BK 75",
-          "punti": 14,
-          "giocate": 7,
-          "vinte": 7,
+          "punti": 16,
+          "giocate": 8,
+          "vinte": 8,
           "perse": 0,
-          "pf": 657,
-          "ps": 358
+          "pf": 756,
+          "ps": 386
         },
         {
           "posizione": 2,
           "squadra": "Lussana Bergamo",
           "punti": 10,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 5,
-          "perse": 2,
-          "pf": 503,
-          "ps": 467
+          "perse": 3,
+          "pf": 531,
+          "ps": 566
         },
         {
           "posizione": 3,
@@ -270,62 +270,62 @@
         {
           "posizione": 1,
           "squadra": "PALL. MONZA FORTI E LIBERI ner",
-          "punti": 16,
-          "giocate": 9,
-          "vinte": 8,
+          "punti": 18,
+          "giocate": 10,
+          "vinte": 9,
           "perse": 1,
-          "pf": 771,
-          "ps": 405
+          "pf": 858,
+          "ps": 458
         },
         {
           "posizione": 2,
           "squadra": "CSA AGRATE BRIANZA",
-          "punti": 14,
-          "giocate": 9,
-          "vinte": 7,
+          "punti": 16,
+          "giocate": 10,
+          "vinte": 8,
           "perse": 2,
-          "pf": 566,
-          "ps": 501
+          "pf": 630,
+          "ps": 532
         },
         {
           "posizione": 3,
           "squadra": "SDI BASKET BRUGHERIO",
-          "punti": 12,
-          "giocate": 9,
-          "vinte": 6,
+          "punti": 14,
+          "giocate": 10,
+          "vinte": 7,
           "perse": 3,
-          "pf": 481,
-          "ps": 437
+          "pf": 546,
+          "ps": 470
         },
         {
           "posizione": 4,
           "squadra": "ASA CINISELLO",
           "punti": 8,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 4,
-          "perse": 5,
-          "pf": 471,
-          "ps": 501
+          "perse": 6,
+          "pf": 524,
+          "ps": 588
         },
         {
           "posizione": 5,
           "squadra": "ASD MB501",
           "punti": 2,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 1,
-          "perse": 8,
-          "pf": 416,
-          "ps": 638
+          "perse": 9,
+          "pf": 449,
+          "ps": 703
         },
         {
           "posizione": 6,
           "squadra": "PALL. MONZA FORTI E LIBERI bia",
           "punti": 2,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 1,
-          "perse": 8,
-          "pf": 348,
-          "ps": 571
+          "perse": 9,
+          "pf": 379,
+          "ps": 635
         }
       ]
     },
@@ -339,12 +339,12 @@
         {
           "posizione": 1,
           "squadra": "PALL. LISSONE",
-          "punti": 16,
-          "giocate": 9,
-          "vinte": 8,
+          "punti": 18,
+          "giocate": 10,
+          "vinte": 9,
           "perse": 1,
-          "pf": 623,
-          "ps": 441
+          "pf": 684,
+          "ps": 487
         },
         {
           "posizione": 2,
@@ -360,21 +360,21 @@
           "posizione": 3,
           "squadra": "INCANET BK CESANO SEVESO",
           "punti": 8,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 4,
-          "perse": 5,
-          "pf": 466,
-          "ps": 566
+          "perse": 6,
+          "pf": 531,
+          "ps": 636
         },
         {
           "posizione": 4,
           "squadra": "MASTERS CARATE",
           "punti": 8,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 4,
-          "perse": 5,
-          "pf": 494,
-          "ps": 503
+          "perse": 6,
+          "pf": 540,
+          "ps": 564
         },
         {
           "posizione": 5,
@@ -389,12 +389,12 @@
         {
           "posizione": 6,
           "squadra": "LESMO 2004",
-          "punti": 4,
-          "giocate": 9,
-          "vinte": 2,
+          "punti": 6,
+          "giocate": 10,
+          "vinte": 3,
           "perse": 7,
-          "pf": 534,
-          "ps": 617
+          "pf": 604,
+          "ps": 682
         }
       ]
     },
@@ -408,12 +408,12 @@
         {
           "posizione": 1,
           "squadra": "LE BOCCE CASA DELLA GIOVENTU'",
-          "punti": 12,
-          "giocate": 7,
-          "vinte": 6,
+          "punti": 14,
+          "giocate": 8,
+          "vinte": 7,
           "perse": 1,
-          "pf": 602,
-          "ps": 349
+          "pf": 692,
+          "ps": 393
         },
         {
           "posizione": 2,
@@ -439,11 +439,11 @@
           "posizione": 4,
           "squadra": "Pallacanestro Albavilla",
           "punti": 4,
-          "giocate": 7,
+          "giocate": 8,
           "vinte": 2,
-          "perse": 5,
-          "pf": 355,
-          "ps": 513
+          "perse": 6,
+          "pf": 399,
+          "ps": 603
         },
         {
           "posizione": 5,
@@ -477,12 +477,12 @@
         {
           "posizione": 2,
           "squadra": "AMICI DELLA PALL. VARESE",
-          "punti": 14,
-          "giocate": 9,
-          "vinte": 7,
+          "punti": 16,
+          "giocate": 10,
+          "vinte": 8,
           "perse": 2,
-          "pf": 597,
-          "ps": 435
+          "pf": 666,
+          "ps": 496
         },
         {
           "posizione": 3,
@@ -508,11 +508,11 @@
           "posizione": 5,
           "squadra": "G.S. VILLAGUARDIA",
           "punti": 4,
-          "giocate": 9,
+          "giocate": 10,
           "vinte": 2,
-          "perse": 7,
-          "pf": 384,
-          "ps": 618
+          "perse": 8,
+          "pf": 445,
+          "ps": 687
         },
         {
           "posizione": 6,
