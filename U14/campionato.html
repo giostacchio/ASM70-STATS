@@ -24,6 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
 @media(max-width:530px){.cards{gap:7px}.metric{padding:11px}.metric b{font-size:1.5rem}.standing{min-width:0;font-size:.77rem}.standing th,.standing td{padding:8px 4px}.standing td.team{min-width:115px}.standing .optional{display:none}.standing .plus{font-size:.7rem;max-width:83px;white-space:normal;line-height:1.1}.fip-group{margin:9px 0}summary{padding:10px}summary strong{font-size:.94rem}summary .badge{font-size:.69rem}}
 @media print{body{background:#fff}header{print-color-adjust:exact}.controls,.plus,.remove,#search{display:none!important}.layout{display:block}details.fip-group{break-inside:avoid}details.fip-group:not([open]){display:none}.panel{box-shadow:none}.source{font-size:.7rem}.cards{display:flex}.metric{flex:1}#scenario{page-break-before:always}}
+.phase2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.phase2-grid .metric{background:#f7fbfd}.phase2-grid strong{display:block;font-size:1.04rem;color:#075e61;margin-top:8px;overflow-wrap:anywhere}.phase2-teamlist{columns:2;column-gap:28px}.phase2-teamlist li{break-inside:avoid}.phase2-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem}.phase2-table th,.phase2-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #d5e5eb}.phase2-table th{background:#edf5f8}.phase2-table td:nth-child(3){font-weight:750}.phase2-table tr:nth-child(even){background:#f8fbfc}#seconda-fase{scroll-margin-top:12px}#seconda-fase [hidden]{display:none!important}@media(max-width:730px){.phase2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase2-teamlist{columns:1}}
 </style>
 </head>
 <body>
@@ -43,9 +44,21 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 </div>
 <div class="notice good" id="qualification"><b>Qualificazione Silver matematica.</b> Al 1 dicembre Morbegno ha già almeno il terzo posto assicurato; il piazzamento definitivo deve ancora essere deciso.</div>
 <section class="panel" id="seconda-fase" style="margin-bottom:16px">
- <h2>Seconda fase · Calendario ufficiale FIP</h2>
- <p><b>Controllo avviato il 14 dicembre 2026.</b> La prima fase di ASM70 è terminata il 12 dicembre. Le proiezioni qui sotto restano ipotesi fino alla pubblicazione della composizione ufficiale dei nuovi gironi.</p>
- <p>Il monitoraggio in ChatGPT controlla i comunicati FIP alle 8:00 e alle 17:00 e segnala le novità verificate: girone, avversarie, calendario provvisorio e definitivo. Le notifiche arrivano in ChatGPT; questa pagina non riceve automaticamente il resoconto del monitoraggio.</p>
+ <h2>Seconda fase · Girone e calendario ufficiali FIP</h2>
+ <div id="phase2-status" class="notice" role="status" aria-live="polite">Caricamento dei dati ufficiali…</div>
+ <div class="phase2-grid">
+  <div class="metric"><span>Fascia e girone</span><strong id="phase2-group">In attesa</strong></div>
+  <div class="metric"><span>Avversarie ufficiali</span><strong id="phase2-count">In attesa</strong></div>
+  <div class="metric"><span>Calendario provvisorio</span><strong id="phase2-provisional">In attesa</strong></div>
+  <div class="metric"><span>Calendario definitivo</span><strong id="phase2-final">In attesa</strong></div>
+ </div>
+ <p id="phase2-notice" hidden></p>
+ <div id="phase2-teams-wrap" hidden><h3>Le nostre avversarie</h3><ul id="phase2-teams" class="plainlist phase2-teamlist"></ul></div>
+ <div id="phase2-matches-wrap" hidden><h3 id="phase2-calendar-title">Calendario</h3><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Data</th><th>Ora</th><th>Avversaria</th><th>Campo</th><th>Impianto / località</th></tr></thead><tbody id="phase2-matches"></tbody></table></div></div>
+ <div id="phase2-sources-wrap" hidden><h3>Fonti ufficiali</h3><ul id="phase2-sources" class="plainlist"></ul></div>
+ <p class="sub" id="phase2-updated">Nessun aggiornamento ufficiale ancora caricato.</p>
+ <div class="controls"><button id="phase2-refresh" type="button">Ricarica seconda fase</button></div>
+ <p class="sub">Controllo dei comunicati FIP alle 8:00 e alle 17:00. Quando il monitoraggio trova dati ufficiali nuovi e verificati, li pubblica qui e invia un avviso in ChatGPT. Le simulazioni sottostanti rimangono separate.</p>
  <div class="controls"><a href="https://lombardia.fip.it/comunicati/" target="_blank" rel="noopener noreferrer">Comunicati ufficiali FIP</a> · <a href="https://lombardia.fip.it/" target="_blank" rel="noopener noreferrer">FIP Lombardia</a> · <a href="https://fip.it/risultati/?group=campionati-regionali&amp;regione_codice=LO&amp;comitato_codice=PBG&amp;sesso=M&amp;codice_campionato=U14S/M&amp;codice_fase=1&amp;codice_girone=85648" target="_blank" rel="noopener noreferrer">Risultati Girone I</a></div>
 </section>
 <div class="layout">
@@ -66,7 +79,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="controls"><button type="button" class="preset primary" data-preset="balanced">Equilibrato</button><button type="button" class="preset" data-preset="second">Seconde e terze</button><button type="button" class="preset" data-preset="hard">Molto difficile</button><button id="clear" type="button">Svuota avversarie</button></div>
   <p id="presetHelp" class="sub">Scenario puramente indicativo, non abbinamento FIP.</p>
   <div id="picked"></div><p id="cap" class="low"></p>
-  <div class="legend"><p><b>Seconde fase:</b> in Silver vanno le prime 3 dei 22 gironi iniziali (66 squadre), ripartite in 3 gironi da 8 e 6 da 7.</p><p><b>Partite:</b> 12 se siamo in 7, 14 se siamo in 8.</p><p><b>Abbinamenti:</b> FIP valuta anche posizioni di classifica iniziale e vicinanza geografica. La composizione esatta non è ancora pubblicata.</p></div>
+  <div class="legend"><p><b>Seconde fase:</b> in Silver vanno le prime 3 dei 22 gironi iniziali (66 squadre), ripartite in 3 gironi da 8 e 6 da 7.</p><p><b>Partite:</b> 12 se siamo in 7, 14 se siamo in 8.</p><p><b>Abbinamenti:</b> FIP valuta anche posizioni di classifica iniziale e vicinanza geografica. Per la composizione ufficiale consulta il riquadro Seconda fase.</p></div>
  </section>
  <section class="panel">
   <h2>3 · Le squadre oggi più vicine alla qualificazione</h2>
@@ -259,6 +272,46 @@ async function syncFromFipArchive(manual=false){
 }
 $('refresh-fip').addEventListener('click',()=>syncFromFipArchive(true));
 updateQualification();renderSummary();render();syncFromFipArchive();
+</script>
+<script>
+(function(){
+ const el=id=>document.getElementById(id);
+ const set=(id,value)=>{el(id).textContent=value;};
+ const show=(id,yes)=>{el(id).hidden=!yes;};
+ let lastValid=null;
+ const validStr=x=>typeof x==='string'&&x.trim()?x.trim():null;
+ const sourceUrl=x=>{try{const u=new URL(x);return u.protocol==='https:'&&(u.hostname==='fip.it'||u.hostname.endsWith('.fip.it'))?u.href:null}catch{return null}};
+ function formatDate(x){if(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))return x.split('-').reverse().join('/');return validStr(x)||'Da definire'}
+ function appendList(id,items,render){const list=el(id);list.replaceChildren();items.forEach(item=>{const li=document.createElement('li');render(li,item);list.append(li)});}
+ function render(d){
+  const g=d.group, cal=d.calendar, sources=d.sources.filter(s=>s&&sourceUrl(s.url)); 
+  const confirmed=!!g&&!!(validStr(g.name)||validStr(g.code))&&Array.isArray(g.opponents)&&sources.length>0;
+  const opponents=confirmed?g.opponents.filter(n=>validStr(n)):[];
+  const status=['provisional','final'].includes(cal.status)&&sources.length>0?cal.status:'pending';
+  const matches=status!=='pending'?cal.matches.filter(m=>m&&validStr(m.opponent)):[];
+  const label=status==='final'?'Calendario definitivo ufficiale':status==='provisional'?'Calendario provvisorio ufficiale':confirmed?'Girone ufficiale pubblicato':'In attesa dei dati ufficiali FIP';
+  set('phase2-status',label);el('phase2-status').classList.toggle('good',status!=='pending'||confirmed);
+  set('phase2-group',confirmed?[g.tier,g.name,g.code?'('+g.code+')':null].filter(validStr).join(' · '):'In attesa');
+  set('phase2-count',confirmed?(opponents.length?String(opponents.length):'Da completare'):'In attesa');
+  set('phase2-provisional',status==='provisional'?'Pubblicato':status==='final'?'Superato dal definitivo':'In attesa');
+  set('phase2-final',status==='final'?'Pubblicato':'In attesa');
+  show('phase2-notice',!!validStr(d.notice));set('phase2-notice',validStr(d.notice)||'');
+  show('phase2-teams-wrap',opponents.length>0);appendList('phase2-teams',opponents,(li,n)=>li.textContent=n);
+  show('phase2-matches-wrap',matches.length>0);set('phase2-calendar-title',status==='final'?'Calendario definitivo':'Calendario provvisorio');
+  const body=el('phase2-matches');body.replaceChildren();
+  matches.forEach(m=>{const tr=document.createElement('tr');[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,validStr(m.home_away)||'Da definire',[m.venue,m.locality].filter(validStr).join(' · ')||'Da definire'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});
+  show('phase2-sources-wrap',sources.length>0);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
+  const timestamp=d.updated_at?new Date(d.updated_at):null;
+  set('phase2-updated',timestamp&&Number.isFinite(timestamp.getTime())?'Dati ufficiali aggiornati il '+timestamp.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):'Nessun dato ufficiale ancora caricato in questa sezione.');
+ }
+ async function refresh(){
+  const button=el('phase2-refresh');if(button.disabled)return;button.disabled=true;button.textContent='Caricamento…';
+  try{const response=await fetch('./seconda-fase-fip.json?rev='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(d.schema_version!==1||d.season!=='2026/27'||!d.calendar||!Array.isArray(d.calendar.matches)||!Array.isArray(d.sources))throw Error('Dati non validi');lastValid=d;render(d)}
+  catch(e){set('phase2-status',lastValid?'Aggiornamento non disponibile: resta visibile l’ultima copia caricata.':'Dati ufficiali non disponibili. Riprova o consulta i comunicati FIP.');el('phase2-status').classList.remove('good')}
+  finally{button.disabled=false;button.textContent='Ricarica seconda fase'}
+ }
+ el('phase2-refresh').addEventListener('click',refresh);el('refresh-fip').addEventListener('click',refresh);refresh();
+})();
 </script>
 </body>
 </html>
