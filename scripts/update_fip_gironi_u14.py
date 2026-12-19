@@ -9,9 +9,11 @@ In caso di errore di rete o di formato non modifica l'ultima copia valida.
 import html
 import json
 import re
+import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -87,6 +89,28 @@ def parse_standings(source, group, expected):
     return teams
 
 
+def fetch_source(request, letter):
+    # Ritenta solo gli errori temporanei di rete o del server, senza
+    # accettare dati incompleti o mascherare errori permanenti.
+    delays = (5, 15)
+    for attempt in range(len(delays) + 1):
+        try:
+            with urlopen(request, timeout=40) as response:
+                return response.read().decode("utf-8")
+        except HTTPError as exc:
+            if exc.code not in (408, 429, 500, 502, 503, 504) or attempt == len(delays):
+                raise
+            error = exc
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            if attempt == len(delays):
+                raise
+            error = exc
+        delay = delays[attempt]
+        print(f"Girone {letter}: tentativo {attempt + 1} non riuscito ({error}); "
+              f"nuovo tentativo tra {delay}s", flush=True)
+        time.sleep(delay)
+
+
 def get_group(config):
     letter, group_id, office, area, expected = config
     url = url_for(group_id, office)
@@ -94,8 +118,7 @@ def get_group(config):
         "User-Agent": "Mozilla/5.0 (compatible; ASM70-U14-FIP/1.0; +https://github.com/giostacchio/ASM70-STATS)",
         "Accept-Language": "it-IT,it;q=0.9",
     })
-    with urlopen(request, timeout=40) as response:
-        source = response.read().decode("utf-8")
+    source = fetch_source(request, letter)
     teams = parse_standings(source, letter, expected)
     print(f"Girone {letter}: {len(teams)} squadre, prima {teams[0]['squadra']}")
     return {
