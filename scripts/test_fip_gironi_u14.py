@@ -1,8 +1,11 @@
 """Controlli senza rete per il parser delle classifiche FIP U14."""
 
 import unittest
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError, URLError
+from urllib.request import Request
 
-from update_fip_gironi_u14 import parse_standings, url_for
+from update_fip_gironi_u14 import fetch_source, parse_standings, url_for
 
 
 def page_with_teams(count=5, invalid=False):
@@ -48,6 +51,39 @@ class StandingsParserTest(unittest.TestCase):
     def test_links_use_the_correct_fip_committee(self):
         self.assertIn("comitato_codice=PVA", url_for(85651, "PVA"))
         self.assertIn("codice_girone=85651", url_for(85651, "PVA"))
+
+
+class RetryTest(unittest.TestCase):
+    def setUp(self):
+        self.request = Request("https://fip.it/risultati/")
+
+    @patch("update_fip_gironi_u14.time.sleep")
+    @patch("update_fip_gironi_u14.urlopen")
+    def test_timeout_then_success(self, opening, sleep):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b"valid source"
+        opening.side_effect = [URLError(TimeoutError("timeout")), response]
+        self.assertEqual(fetch_source(self.request, "F"), "valid source")
+        self.assertEqual(opening.call_count, 2)
+        sleep.assert_called_once_with(5)
+
+    @patch("update_fip_gironi_u14.time.sleep")
+    @patch("update_fip_gironi_u14.urlopen")
+    def test_repeated_timeout_fails(self, opening, sleep):
+        opening.side_effect = URLError(TimeoutError("timeout"))
+        with self.assertRaises(URLError):
+            fetch_source(self.request, "F")
+        self.assertEqual(opening.call_count, 3)
+        self.assertEqual([x.args[0] for x in sleep.call_args_list], [5, 15])
+
+    @patch("update_fip_gironi_u14.time.sleep")
+    @patch("update_fip_gironi_u14.urlopen")
+    def test_permanent_http_error_does_not_retry(self, opening, sleep):
+        opening.side_effect = HTTPError(self.request.full_url, 404, "Not Found", None, None)
+        with self.assertRaises(HTTPError):
+            fetch_source(self.request, "F")
+        self.assertEqual(opening.call_count, 1)
+        sleep.assert_not_called()
 
 
 if __name__ == "__main__":
