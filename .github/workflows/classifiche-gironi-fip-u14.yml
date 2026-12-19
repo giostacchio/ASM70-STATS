@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -37,5 +39,20 @@ jobs:
         run: |
           git add U14/classifiche-gironi-fip.json
           if git diff --cached --quiet; then exit 0; fi
-          git -c user.name='ASM70 FIP Bot' -c user.email='actions@users.noreply.github.com' commit -m 'Aggiorna gli 8 gironi FIP U14'
-          git push
+          git config user.name 'ASM70 FIP Bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git commit -m 'Aggiorna gli 8 gironi FIP U14'
+          # Un altro aggiornamento può avanzare main mentre leggiamo FIP.
+          # Integra i commit concorrenti senza forzare o sovrascrivere dati.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort
+              echo "::error::Conflitto nella pubblicazione FIP: ultima copia conservata."
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            if [ "$attempt" -lt 3 ]; then sleep 5; fi
+          done
+          echo "::error::Impossibile pubblicare FIP dopo tre tentativi."
+          exit 1
