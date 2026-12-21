@@ -24,7 +24,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 @media(max-width:1050px){.cards{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}main{padding:12px}.panel{padding:14px}}
 @media(max-width:530px){.cards{gap:7px}.metric{padding:11px}.metric b{font-size:1.5rem}.standing{min-width:0;font-size:.77rem}.standing th,.standing td{padding:8px 4px}.standing td.team{min-width:115px}.standing .optional{display:none}.standing .plus{font-size:.7rem;max-width:83px;white-space:normal;line-height:1.1}.fip-group{margin:9px 0}summary{padding:10px}summary strong{font-size:.94rem}summary .badge{font-size:.69rem}}
 @media print{body{background:#fff}header{print-color-adjust:exact}.controls,.plus,.remove,#search{display:none!important}.layout{display:block}details.fip-group{break-inside:avoid}details.fip-group:not([open]){display:none}.panel{box-shadow:none}.source{font-size:.7rem}.cards{display:flex}.metric{flex:1}#scenario{page-break-before:always}}
-.phase2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.phase2-grid .metric{background:#f7fbfd}.phase2-grid strong{display:block;font-size:1.04rem;color:#075e61;margin-top:8px;overflow-wrap:anywhere}.phase2-teamlist{columns:2;column-gap:28px}.phase2-teamlist li{break-inside:avoid}.phase2-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem}.phase2-table th,.phase2-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #d5e5eb}.phase2-table th{background:#edf5f8}.phase2-table td:nth-child(3){font-weight:750}.phase2-table tr:nth-child(even){background:#f8fbfc}#seconda-fase{scroll-margin-top:12px}#seconda-fase [hidden]{display:none!important}@media(max-width:730px){.phase2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase2-teamlist{columns:1}}
+.phase2-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}.phase2-grid .metric{background:#f7fbfd}.phase2-grid strong{display:block;font-size:1.04rem;color:#075e61;margin-top:8px;overflow-wrap:anywhere}.phase2-standings.phase2-table{min-width:0}.phase2-standings td:first-child{min-width:100px;overflow-wrap:anywhere}.phase2-standings th,.phase2-standings td{padding:8px 4px}.phase2-standings tr:first-child{background:#e5f7f1;font-weight:750}.phase2-teamlist{columns:2;column-gap:28px}.phase2-teamlist li{break-inside:avoid}.phase2-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem}.phase2-table th,.phase2-table td{padding:10px 8px;text-align:left;border-bottom:1px solid #d5e5eb}.phase2-table th{background:#edf5f8}.phase2-table td:nth-child(3){font-weight:750}.phase2-table tr:nth-child(even){background:#f8fbfc}#seconda-fase{scroll-margin-top:12px}#seconda-fase [hidden]{display:none!important}@media(max-width:730px){.phase2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.phase2-teamlist{columns:1}}
 </style>
 </head>
 <body>
@@ -42,7 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
  <div class="metric"><b>8 gironi</b><span>Classifiche F–M, tutte già compilate</span></div>
  <div class="metric"><b>24</b><span>Posti attuali in zona top 3</span></div>
 </div>
-<div class="notice good" id="qualification"><b>Qualificazione Silver matematica.</b> Al 1 dicembre Morbegno ha già almeno il terzo posto assicurato; il piazzamento definitivo deve ancora essere deciso.</div>
+<div class="notice good" id="qualification">Caricamento della classifica di qualificazione…</div>
 <section class="panel" id="seconda-fase" style="margin-bottom:16px">
  <h2>Seconda fase · Girone e calendario ufficiali FIP</h2>
  <div id="phase2-status" class="notice" role="status" aria-live="polite">Caricamento dei dati ufficiali…</div>
@@ -53,9 +53,9 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="metric"><span>Calendario definitivo</span><strong id="phase2-final">In attesa</strong></div>
  </div>
  <p id="phase2-notice" hidden></p>
- <div id="phase2-teams-wrap" hidden><h3>Avversarie · Classifica finale della prima fase</h3><p class="sub">Posizioni nei rispettivi gironi di qualificazione, non nella seconda fase. Il trattino indica un dato non disponibile o un nome non ancora abbinato con certezza.</p><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Squadra</th><th>Girone</th><th>Pos.</th><th>Pt</th><th>G</th><th>V</th><th>P</th></tr></thead><tbody id="phase2-teams"></tbody></table></div></div>
+ <div id="phase2-teams-wrap" hidden><h3>Avversarie · Classifica finale della prima fase</h3><p class="sub">Posizioni nei rispettivi gironi di qualificazione, non nella seconda fase. Il trattino indica un dato non disponibile o un nome non ancora abbinato con certezza.</p><div class="tablewrap"><table class="phase2-table phase2-standings"><thead><tr><th>Squadra</th><th>Girone</th><th>Pos.</th><th>Pt</th><th>G</th><th>V</th><th>P</th></tr></thead><tbody id="phase2-teams"></tbody></table></div></div>
  <div id="phase2-matches-wrap" hidden><h3 id="phase2-calendar-title">Calendario</h3><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Data</th><th>Ora</th><th>Avversaria</th><th>1ª fase</th><th>Campo</th><th>Impianto / località</th></tr></thead><tbody id="phase2-matches"></tbody></table></div></div>
- <div id="phase2-sources-wrap" hidden><h3>Fonti ufficiali</h3><ul id="phase2-sources" class="plainlist"></ul></div>
+ <div id="phase2-sources-wrap" hidden><h3>Fonti e documenti</h3><ul id="phase2-sources" class="plainlist"></ul></div>
  <p class="sub" id="phase2-updated">Nessun aggiornamento ufficiale ancora caricato.</p>
  <div class="controls"><button id="phase2-refresh" type="button">Ricarica seconda fase</button></div>
  <p class="sub">Controllo dei comunicati FIP alle 8:00 e alle 17:00. Quando il monitoraggio trova dati ufficiali nuovi e verificati, li pubblica qui e invia un avviso in ChatGPT. Le simulazioni sottostanti rimangono separate.</p>
@@ -64,7 +64,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
 <div class="layout">
 <section class="panel">
  <h2>1 · Classifiche dei possibili gironi di provenienza</h2>
- <p class="sub">Le tre squadre evidenziate in verde sono <b>attualmente</b> nelle posizioni che portano alla Silver. Le posizioni possono ancora cambiare. Tocca un girone per vedere la classifica completa.</p>
+ <p class="sub">Le tre squadre evidenziate in verde sono quelle nelle posizioni di accesso alla Silver. Tocca un girone per vedere la classifica completa.</p>
  <div class="controls"><button type="button" class="filter active" data-filter="ALL">Tutti gli 8 gironi</button><button type="button" class="filter" data-filter="near">I, H e L vicini</button><button type="button" class="filter" data-filter="top">Solo top 3</button><button type="button" class="filter" data-filter="I">Solo girone I</button></div>
  <input id="search" type="search" placeholder="Cerca una squadra, una città o un girone…" aria-label="Cerca squadra">
  <div id="status" class="low" aria-live="polite"></div>
@@ -214,7 +214,8 @@ function updateQualification(){
  const safe=ourGroup.teams.filter((t,i)=>i!==place&&t[2]+2*Math.max(0,8-t[3])<ours[2]).length>=2;
  $('silver-metric').textContent=safe?'Silver ✓':'Silver ?';
  $('silver-detail').textContent=safe?'Qualificazione già matematica':'Qualificazione ancora da confermare';
- $('qualification').innerHTML=safe
+ const complete=ourGroup.teams.every(t=>t[3]===2*(ourGroup.teams.length-1));
+ $('qualification').innerHTML=complete?`<b>Prima fase conclusa.</b> Morbegno ha chiuso al ${place+1}° posto con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). ${place<3?'Qualificata alla Silver.':''}`:safe
   ?`<b>Qualificazione Silver matematica.</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). Almeno due inseguitrici non possono più raggiungerci: la Silver è assicurata, il piazzamento definitivo resta da stabilire.`
   :`<b>Situazione del girone I:</b> Morbegno è ${place+1}° con ${ours[2]} punti (${ours[4]}V/${ours[5]}P). La qualificazione matematica va ancora verificata con gli scontri e le gare rimaste.`;
 }
@@ -297,13 +298,15 @@ updateQualification();renderSummary();render();syncFromFipArchive();
  function fillRow(body,values){const tr=document.createElement('tr');values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)}
  function render(d){
   const g=d.group, cal=d.calendar, sources=d.sources.filter(s=>s&&sourceUrl(s.url)); 
-  const confirmed=!!g&&!!(validStr(g.name)||validStr(g.code))&&Array.isArray(g.opponents)&&sources.length>0;
+  const doc=d.document_evidence?.kind==='user_document'&&validStr(d.document_evidence.label)?d.document_evidence:null;
+  const confirmed=!!g&&!!(validStr(g.name)||validStr(g.code))&&Array.isArray(g.opponents)&&(sources.length>0||!!doc);
+  if(Array.isArray(d.qualification_standings)&&!qualification.length)qualification=d.qualification_standings;
   const opponents=confirmed?g.opponents.filter(n=>validStr(n)):[];
   const status=['provisional','final'].includes(cal.status)&&sources.length>0?cal.status:'pending';
   const matches=status!=='pending'?cal.matches.filter(m=>m&&validStr(m.opponent)):[];
-  const label=status==='final'?'Calendario definitivo ufficiale':status==='provisional'?'Calendario provvisorio ufficiale':confirmed?'Girone ufficiale pubblicato':'In attesa dei dati ufficiali FIP';
+  const label=status==='final'?'Calendario definitivo ufficiale':status==='provisional'?'Calendario provvisorio ufficiale':confirmed?(sources.length?'Girone ufficiale pubblicato':'Girone confermato dal comunicato FIP ricevuto'):'In attesa dei dati ufficiali FIP';
   set('phase2-status',label);el('phase2-status').classList.toggle('good',status!=='pending'||confirmed);
-  set('phase2-group',confirmed?[g.tier,g.name,g.code?'('+g.code+')':null].filter(validStr).join(' · '):'In attesa');
+  set('phase2-group',confirmed?[g.name||g.tier,g.code?'('+g.code+')':null].filter(validStr).join(' · '):'In attesa');
   set('phase2-count',confirmed?(opponents.length?String(opponents.length):'Da completare'):'In attesa');
   set('phase2-provisional',status==='provisional'?'Pubblicato':status==='final'?'Superato dal definitivo':'In attesa');
   set('phase2-final',status==='final'?'Pubblicato':'In attesa');
@@ -316,9 +319,10 @@ updateQualification();renderSummary();render();syncFromFipArchive();
   show('phase2-matches-wrap',matches.length>0);set('phase2-calendar-title',status==='final'?'Calendario definitivo':'Calendario provvisorio');
   const body=el('phase2-matches');body.replaceChildren();
   matches.forEach(m=>{const t=previousStanding(m.opponent);fillRow(body,[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,t?t.posizione+'° · '+t.girone:'—',validStr(m.home_away)||'Da definire',[m.venue,m.locality].filter(validStr).join(' · ')||'Da definire'])});
-  show('phase2-sources-wrap',sources.length>0);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
+  show('phase2-sources-wrap',sources.length>0||!!doc);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
+  if(doc){const li=document.createElement('li');li.textContent=doc.label+' — '+(validStr(doc.verification)||'Documento ricevuto');el('phase2-sources').append(li)}
   const timestamp=d.updated_at?new Date(d.updated_at):null;
-  set('phase2-updated',timestamp&&Number.isFinite(timestamp.getTime())?'Dati ufficiali aggiornati il '+timestamp.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):'Nessun dato ufficiale ancora caricato in questa sezione.');
+  set('phase2-updated',timestamp&&Number.isFinite(timestamp.getTime())?'Dati aggiornati il '+timestamp.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):'Nessun dato ufficiale ancora caricato in questa sezione.');
  }
  async function refresh(){
   const button=el('phase2-refresh');if(button.disabled)return;button.disabled=true;button.textContent='Caricamento…';
