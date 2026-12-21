@@ -53,8 +53,8 @@ button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visi
   <div class="metric"><span>Calendario definitivo</span><strong id="phase2-final">In attesa</strong></div>
  </div>
  <p id="phase2-notice" hidden></p>
- <div id="phase2-teams-wrap" hidden><h3>Le nostre avversarie</h3><ul id="phase2-teams" class="plainlist phase2-teamlist"></ul></div>
- <div id="phase2-matches-wrap" hidden><h3 id="phase2-calendar-title">Calendario</h3><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Data</th><th>Ora</th><th>Avversaria</th><th>Campo</th><th>Impianto / località</th></tr></thead><tbody id="phase2-matches"></tbody></table></div></div>
+ <div id="phase2-teams-wrap" hidden><h3>Avversarie · Classifica finale della prima fase</h3><p class="sub">Posizioni nei rispettivi gironi di qualificazione, non nella seconda fase. Il trattino indica un dato non disponibile o un nome non ancora abbinato con certezza.</p><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Squadra</th><th>Girone</th><th>Pos.</th><th>Pt</th><th>G</th><th>V</th><th>P</th></tr></thead><tbody id="phase2-teams"></tbody></table></div></div>
+ <div id="phase2-matches-wrap" hidden><h3 id="phase2-calendar-title">Calendario</h3><div class="tablewrap"><table class="phase2-table"><thead><tr><th>Data</th><th>Ora</th><th>Avversaria</th><th>1ª fase</th><th>Campo</th><th>Impianto / località</th></tr></thead><tbody id="phase2-matches"></tbody></table></div></div>
  <div id="phase2-sources-wrap" hidden><h3>Fonti ufficiali</h3><ul id="phase2-sources" class="plainlist"></ul></div>
  <p class="sub" id="phase2-updated">Nessun aggiornamento ufficiale ancora caricato.</p>
  <div class="controls"><button id="phase2-refresh" type="button">Ricarica seconda fase</button></div>
@@ -279,10 +279,22 @@ updateQualification();renderSummary();render();syncFromFipArchive();
  const set=(id,value)=>{el(id).textContent=value;};
  const show=(id,yes)=>{el(id).hidden=!yes;};
  let lastValid=null;
+ let qualification=[];
  const validStr=x=>typeof x==='string'&&x.trim()?x.trim():null;
  const sourceUrl=x=>{try{const u=new URL(x);return u.protocol==='https:'&&(u.hostname==='fip.it'||u.hostname.endsWith('.fip.it'))?u.href:null}catch{return null}};
  function formatDate(x){if(typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x))return x.split('-').reverse().join('/');return validStr(x)||'Da definire'}
  function appendList(id,items,render){const list=el(id);list.replaceChildren();items.forEach(item=>{const li=document.createElement('li');render(li,item);list.append(li)});}
+ const normalizeName=n=>String(n||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ function previousStanding(name){
+  const key=normalizeName(name);
+  if(!key)return null;
+  const exact=qualification.filter(t=>normalizeName(t.squadra)===key);
+  if(exact.length===1)return exact[0];
+  const clean=n=>normalizeName(n).replace(/^(ZETABISRL|ZETABI|ASM70)/,'');
+  const same=qualification.filter(t=>clean(t.squadra)===clean(name));
+  return same.length===1?same[0]:null;
+ }
+ function fillRow(body,values){const tr=document.createElement('tr');values.forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)}
  function render(d){
   const g=d.group, cal=d.calendar, sources=d.sources.filter(s=>s&&sourceUrl(s.url)); 
   const confirmed=!!g&&!!(validStr(g.name)||validStr(g.code))&&Array.isArray(g.opponents)&&sources.length>0;
@@ -296,17 +308,21 @@ updateQualification();renderSummary();render();syncFromFipArchive();
   set('phase2-provisional',status==='provisional'?'Pubblicato':status==='final'?'Superato dal definitivo':'In attesa');
   set('phase2-final',status==='final'?'Pubblicato':'In attesa');
   show('phase2-notice',!!validStr(d.notice));set('phase2-notice',validStr(d.notice)||'');
-  show('phase2-teams-wrap',opponents.length>0);appendList('phase2-teams',opponents,(li,n)=>li.textContent=n);
+  show('phase2-teams-wrap',opponents.length>0);
+  const teams=el('phase2-teams');teams.replaceChildren();
+  if(opponents.length>0){
+   [d.team,...opponents].filter(validStr).forEach(n=>{const t=previousStanding(n);fillRow(teams,[n,t?.girone||'—',t?t.posizione+'°':'—',t?.punti??'—',t?.giocate??'—',t?.vinte??'—',t?.perse??'—'])});
+  }
   show('phase2-matches-wrap',matches.length>0);set('phase2-calendar-title',status==='final'?'Calendario definitivo':'Calendario provvisorio');
   const body=el('phase2-matches');body.replaceChildren();
-  matches.forEach(m=>{const tr=document.createElement('tr');[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,validStr(m.home_away)||'Da definire',[m.venue,m.locality].filter(validStr).join(' · ')||'Da definire'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});body.append(tr)});
+  matches.forEach(m=>{const t=previousStanding(m.opponent);fillRow(body,[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,t?t.posizione+'° · '+t.girone:'—',validStr(m.home_away)||'Da definire',[m.venue,m.locality].filter(validStr).join(' · ')||'Da definire'])});
   show('phase2-sources-wrap',sources.length>0);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
   const timestamp=d.updated_at?new Date(d.updated_at):null;
   set('phase2-updated',timestamp&&Number.isFinite(timestamp.getTime())?'Dati ufficiali aggiornati il '+timestamp.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):'Nessun dato ufficiale ancora caricato in questa sezione.');
  }
  async function refresh(){
   const button=el('phase2-refresh');if(button.disabled)return;button.disabled=true;button.textContent='Caricamento…';
-  try{const response=await fetch('./seconda-fase-fip.json?rev='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(d.schema_version!==1||d.season!=='2026/27'||!d.calendar||!Array.isArray(d.calendar.matches)||!Array.isArray(d.sources))throw Error('Dati non validi');lastValid=d;render(d)}
+  try{const response=await fetch('./seconda-fase-fip.json?rev='+Date.now(),{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);const d=await response.json();if(d.schema_version!==1||d.season!=='2026/27'||!d.calendar||!Array.isArray(d.calendar.matches)||!Array.isArray(d.sources))throw Error('Dati non validi');lastValid=d;render(d);try{const q=await fetch('./classifiche-gironi-fip.json?rev='+Date.now(),{cache:'no-store'});if(q.ok){const a=await q.json();if(a.stagione==='2026/27'&&Array.isArray(a.groups)){qualification=a.groups.flatMap(g=>Array.isArray(g.teams)?g.teams.map(t=>({...t,girone:g.girone})):[]);render(d)}}}catch(e){console.warn('Classifiche prima fase non disponibili',e)}}
   catch(e){set('phase2-status',lastValid?'Aggiornamento non disponibile: resta visibile l’ultima copia caricata.':'Dati ufficiali non disponibili. Riprova o consulta i comunicati FIP.');el('phase2-status').classList.remove('good')}
   finally{button.disabled=false;button.textContent='Ricarica seconda fase'}
  }
