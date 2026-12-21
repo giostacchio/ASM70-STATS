@@ -1,13 +1,130 @@
 {
   "schema_version": 1,
   "season": "2026/27",
-  "team": "ZetaBi Morbegno 70",
-  "updated_at": null,
-  "group": null,
+  "team": "Zetabi srl MORBEGNO 70",
+  "updated_at": "2026-12-21T19:26:41.639Z",
+  "group": {
+    "tier": "Silver",
+    "name": "Silver D",
+    "code": null,
+    "opponents": [
+      "SDI BASKET BRUGHERIO",
+      "PALL. LISSONE",
+      "Lussana Bergamo",
+      "FORZE VIVE INZAGO",
+      "BASKET COSTA",
+      "RHINOS ROBBIATE",
+      "G.S. GIOVANILE CIVATESE"
+    ]
+  },
   "calendar": {
     "status": "pending",
     "matches": []
   },
-  "notice": null,
-  "sources": []
+  "notice": "Girone Silver D: otto squadre, sette avversarie. Previste 14 gare di andata e ritorno; giorni, orari e campi non ancora disponibili nel documento ricevuto.",
+  "sources": [],
+  "document_evidence": {
+    "kind": "user_document",
+    "label": "FIP Lombardia — CU 2191 / GA 1551 · Composizione gironi U14 regionale, pag. 2 (PDF ricevuto)",
+    "verification": "Documento federale fornito dall’utente; link pubblico originale non ancora reperito."
+  },
+  "qualification_standings": [
+    {
+      "posizione": 3,
+      "squadra": "FORZE VIVE INZAGO",
+      "punti": 12,
+      "giocate": 10,
+      "vinte": 6,
+      "perse": 4,
+      "pf": 703,
+      "ps": 661,
+      "girone": "F",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85645&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 2,
+      "squadra": "Lussana Bergamo",
+      "punti": 10,
+      "giocate": 8,
+      "vinte": 5,
+      "perse": 3,
+      "pf": 531,
+      "ps": 566,
+      "girone": "G",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85646&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 2,
+      "squadra": "RHINOS ROBBIATE",
+      "punti": 14,
+      "giocate": 10,
+      "vinte": 7,
+      "perse": 3,
+      "pf": 652,
+      "ps": 560,
+      "girone": "H",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85647&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 1,
+      "squadra": "G.S. GIOVANILE CIVATESE",
+      "punti": 16,
+      "giocate": 8,
+      "vinte": 8,
+      "perse": 0,
+      "pf": 754,
+      "ps": 342,
+      "girone": "I",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 2,
+      "squadra": "Zetabi srl MORBEGNO 70",
+      "punti": 10,
+      "giocate": 8,
+      "vinte": 5,
+      "perse": 3,
+      "pf": 536,
+      "ps": 530,
+      "girone": "I",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85648&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 3,
+      "squadra": "SDI BASKET BRUGHERIO",
+      "punti": 14,
+      "giocate": 10,
+      "vinte": 7,
+      "perse": 3,
+      "pf": 546,
+      "ps": 470,
+      "girone": "J",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85649&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 1,
+      "squadra": "PALL. LISSONE",
+      "punti": 18,
+      "giocate": 10,
+      "vinte": 9,
+      "perse": 1,
+      "pf": 684,
+      "ps": 487,
+      "girone": "K",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PBG&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85650&codice_ar=0&giornata=5"
+    },
+    {
+      "posizione": 3,
+      "squadra": "BASKET COSTA",
+      "punti": 6,
+      "giocate": 8,
+      "vinte": 3,
+      "perse": 5,
+      "pf": 570,
+      "ps": 615,
+      "girone": "L",
+      "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85651&codice_ar=0&giornata=5"
+    }
+  ],
+  "qualification_updated_at": "2026-12-21T09:41:41+00:00"
 }
