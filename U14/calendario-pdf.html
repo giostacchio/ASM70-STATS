@@ -45,7 +45,7 @@ td.place{font-size:9px;line-height:1.35}
 <body>
 <div class="toolbar">
   <a href="./">← Calendario</a>
-  <button class="primary" id="printBtn">📄 Stampa / Salva PDF</button>
+  <a href="./calendario-pdf.html">Prima fase</a><a href="./calendario-pdf.html?fase=2">Silver D</a><button class="primary" id="printBtn">📄 Stampa / Salva PDF</button>
 </div>
 <main class="sheet" id="sheet"><div class="loading">Caricamento calendario…</div></main>
 <script>
@@ -106,8 +106,20 @@ async function load(){
     console.error(e);$('#sheet').innerHTML='<div class="loading">Errore nel caricamento del calendario.</div>';
   }
 }
+
+async function loadSilverPdf(){
+ try{
+  const r=await fetch('./seconda-fase-fip.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.schema_version!==1||d.season!=='2026/27'||!Array.isArray(d.calendar?.matches)||!Array.isArray(d.sources))throw Error('Schema non valido');
+  const valid=d.sources.some(s=>{try{const u=new URL(s.url);return u.protocol==='https:'&&(u.hostname==='fip.it'||u.hostname.endsWith('.fip.it'))}catch{return false}});
+  const st=valid&&['provisional','final'].includes(d.calendar.status)?d.calendar.status:'pending',matches=st==='pending'?[]:d.calendar.matches.filter(m=>m&&typeof m.opponent==='string'&&m.opponent.trim());
+  const title=st==='final'?'Calendario definitivo FIP':st==='provisional'?'Calendario provvisorio FIP — soggetto a variazioni':'In attesa del calendario ufficiale FIP';
+  const rows=matches.map(m=>'<tr><td class="date">'+esc(/^\d{4}-\d{2}-\d{2}$/.test(m.date||'')?m.date.split('-').reverse().join('/'):m.date||'—')+'</td><td class="time">'+esc(m.time||'—')+'</td><td>'+esc(m.home_away||'—')+'</td><td class="game">'+esc(m.home_away==='Casa'?'MORBEGNO 70 – '+m.opponent:m.home_away==='Trasferta'?m.opponent+' – MORBEGNO 70':m.opponent)+'</td><td class="place">'+[m.venue,m.locality].filter(Boolean).map(esc).join('<br>')+'</td></tr>').join('');
+  $('#sheet').innerHTML='<div class="head"><div class="fip">UNDER 14 MASCHILE REGIONALE · SILVER D</div><h1>MORBEGNO 70 · ASM70 U14</h1><div class="sub">Stagione 2026/27 · Seconda fase</div></div><div class="notice">'+esc(title)+' · '+matches.length+' gare pubblicate su 14 previste.</div>'+(matches.length?'<table><thead><tr><th>Data</th><th>Ora</th><th>Sede</th><th>Gara</th><th class="place">Campo / località</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="sub">Avversarie ufficiali (elenco non ordinato per giornate):</p><ul>'+((d.group?.opponents||[]).map(n=>'<li>'+esc(n)+'</li>').join(''))+'</ul><p class="sub">Non sono ancora disponibili date, orari e campi verificati.</p>')+'<div class="foot"><span>ASM70 U14 · Calendario genitori</span><span>Consultato: '+new Date().toLocaleDateString('it-IT')+'</span></div>';
+ }catch(e){$('#sheet').innerHTML='<div class="loading">Impossibile caricare il calendario Silver D. Riprova.</div>'}
+}
+
 $('#printBtn').onclick=()=>window.print();
-load();
+if(new URLSearchParams(location.search).get('fase')==='2')loadSilverPdf();else load();
 </script>
 </body>
 </html>
