@@ -2,7 +2,7 @@
   "schema_version": 1,
   "season": "2026/27",
   "team": "Zetabi srl MORBEGNO 70",
-  "updated_at": "2026-12-21T19:26:41.639Z",
+  "updated_at": "2026-12-24T08:31:00+01:00",
   "group": {
     "tier": "Silver",
     "name": "Silver D",
@@ -18,10 +18,165 @@
     ]
   },
   "calendar": {
-    "status": "pending",
-    "matches": []
+    "status": "provisional",
+    "matches": [
+      {
+        "fip_game_no": 25697,
+        "date": "2027-01-09",
+        "time": "16:00",
+        "opponent": "BASKET COSTA",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 1ª giornata andata"
+      },
+      {
+        "fip_game_no": 25702,
+        "date": "2027-01-17",
+        "time": "17:30",
+        "opponent": "PALL. LISSONE",
+        "home_away": "Trasferta",
+        "venue": "Palazzetto",
+        "address": "Via Caravaggio snc",
+        "locality": "Lissone (MB)",
+        "round_label": "Silver D · 2ª giornata andata"
+      },
+      {
+        "fip_game_no": 25708,
+        "date": "2027-01-23",
+        "time": "16:00",
+        "opponent": "RHINOS ROBBIATE",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 3ª giornata andata"
+      },
+      {
+        "fip_game_no": 25711,
+        "date": "2027-01-30",
+        "time": "17:30",
+        "opponent": "Lussana Bergamo",
+        "home_away": "Trasferta",
+        "venue": "Fiumara Arena (Liceo Lussana)",
+        "address": "Via Foro Boario s.n.c.",
+        "locality": "Bergamo (BG)",
+        "round_label": "Silver D · 4ª giornata andata"
+      },
+      {
+        "fip_game_no": 25714,
+        "date": "2027-02-06",
+        "time": "16:00",
+        "opponent": "G.S. GIOVANILE CIVATESE",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 5ª giornata andata"
+      },
+      {
+        "fip_game_no": 25720,
+        "date": "2027-02-14",
+        "time": "14:30",
+        "opponent": "FORZE VIVE INZAGO",
+        "home_away": "Trasferta",
+        "venue": "Palestra",
+        "address": "Via Boccaccio",
+        "locality": "Inzago (MI)",
+        "round_label": "Silver D · 6ª giornata andata"
+      },
+      {
+        "fip_game_no": 25722,
+        "date": "2027-02-20",
+        "time": "16:00",
+        "opponent": "SDI BASKET BRUGHERIO",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 7ª giornata andata"
+      },
+      {
+        "fip_game_no": 25728,
+        "date": "2027-02-27",
+        "time": "15:00",
+        "opponent": "BASKET COSTA",
+        "home_away": "Trasferta",
+        "venue": "Palestra Comunale",
+        "address": "Via Verdi s.n.c.",
+        "locality": "Costa Masnaga (LC)",
+        "round_label": "Silver D · 1ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25729,
+        "date": "2027-03-06",
+        "time": "16:00",
+        "opponent": "PALL. LISSONE",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 2ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25733,
+        "date": "2027-03-13",
+        "time": "15:00",
+        "opponent": "RHINOS ROBBIATE",
+        "home_away": "Trasferta",
+        "venue": "Palestra Montello",
+        "address": "Via Montello s.n.c.",
+        "locality": "Merate (LC)",
+        "round_label": "Silver D · 3ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25739,
+        "date": "2027-03-20",
+        "time": "16:00",
+        "opponent": "Lussana Bergamo",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 4ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25743,
+        "date": "2027-04-04",
+        "time": "17:00",
+        "opponent": "G.S. GIOVANILE CIVATESE",
+        "home_away": "Trasferta",
+        "venue": "Palestra",
+        "address": "Via Abate Longoni",
+        "locality": "Civate (LC)",
+        "round_label": "Silver D · 5ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25747,
+        "date": "2027-04-10",
+        "time": "16:00",
+        "opponent": "FORZE VIVE INZAGO",
+        "home_away": "Casa",
+        "venue": "Palasport",
+        "address": "Piazza Aldo Moro",
+        "locality": "Morbegno (SO)",
+        "round_label": "Silver D · 6ª giornata ritorno"
+      },
+      {
+        "fip_game_no": 25750,
+        "date": "2027-04-18",
+        "time": "16:00",
+        "opponent": "SDI BASKET BRUGHERIO",
+        "home_away": "Trasferta",
+        "venue": "Scuola Media Kennedy",
+        "address": "Via J. e R. Kennedy 15",
+        "locality": "Brugherio (MB)",
+        "round_label": "Silver D · 7ª giornata ritorno"
+      }
+    ]
   },
-  "notice": "Girone Silver D: otto squadre, sette avversarie. Previste 14 gare di andata e ritorno; giorni, orari e campi non ancora disponibili nel documento ricevuto.",
+  "notice": "Calendario provvisorio FIP del 24/12/2026: 14 gare (7 in casa e 7 in trasferta), dal 9 gennaio al 18 aprile 2027. Date, orari e impianti soggetti a variazioni fino al calendario definitivo.",
   "sources": [],
   "document_evidence": {
     "kind": "user_document",
@@ -126,5 +281,11 @@
       "source_url": "https://fip.it/risultati/?group=campionati-regionali&regione_codice=LO&comitato_codice=PVA&sesso=M&codice_campionato=U14S%2FM&codice_fase=1&codice_girone=85651&codice_ar=0&giornata=5"
     }
   ],
-  "qualification_updated_at": "2026-12-21T09:41:41+00:00"
+  "qualification_updated_at": "2026-12-21T09:41:41+00:00",
+  "calendar_evidence": {
+    "kind": "user_document",
+    "label": "FIP Lombardia — CU 2281 del 24/12/2026 · Calendario provvisorio classificazione U14 Silver D (PDF ricevuto)",
+    "verification": "Documento federale fornito dall’utente; link pubblico originale non ancora reperito.",
+    "date": "2026-12-24"
+  }
 }
