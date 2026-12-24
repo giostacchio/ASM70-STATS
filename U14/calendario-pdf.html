@@ -29,6 +29,13 @@ td.place{font-size:9px;line-height:1.35}
 .status .done{font-weight:900}
 .status .tbc{color:#92400e;font-weight:900}
 .status .ok{color:#166534;font-weight:900}
+.silver-table td.date{line-height:1.35}
+.silver-table .date .weekday{display:block;font-weight:700}
+.silver-table td.status:last-child{white-space:normal;font-size:8px;line-height:1.2}
+.silver-table td.round{font-size:9px}
+.silver-table td.place{overflow-wrap:anywhere}
+.silver-table .return-start td{border-top:2px solid #334155}
+@media screen and (max-width:700px){.sheet.silver-sheet{overflow-x:auto}.silver-table{min-width:630px}.silver-table .place{display:table-cell}}
 .foot{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:8px;border-top:1px solid #cbd5e1;font-size:9px;color:#64748b}
 .loading{text-align:center;padding:30px;color:#64748b}
 @page{size:A4 portrait;margin:8mm}
@@ -39,6 +46,11 @@ td.place{font-size:9px;line-height:1.35}
   .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none}
   .notice{break-inside:avoid}
   tr{break-inside:avoid}
+  .silver-table .place{display:table-cell!important}
+  .silver-table{font-size:9px}
+  .silver-table th,.silver-table td{padding:4px 3px}
+  .silver-table td.place{font-size:8.5px}
+  .silver-table thead{display:table-header-group}
 }
 </style>
 </head>
@@ -107,6 +119,30 @@ async function load(){
   }
 }
 
+const normTeam=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function silverSide(m){const s=String(m.home_away||'').toLowerCase();return s==='casa'||s==='home'?'home':s==='trasferta'||s==='away'?'away':null}
+function findSilverGame(m,games){const side=silverSide(m);return games.find(g=>m.fip_game_no&&g.fip_game_no&&String(g.fip_game_no)===String(m.fip_game_no))||games.find(g=>String(g.round_label||'').includes('Silver D')&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)||games.find(g=>g.game_date===m.date&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)}
+function silverRow(m,g,st,i){
+ const side=silverSide(m),played=g?.score_us!=null&&g?.score_them!=null;
+ const manual=g&&['played','cancelled','postponed'].includes(g.status);
+ const date=manual?(g.game_date||m.date):(m.date||g?.game_date);
+ const time=manual?(g.game_time||m.time):(m.time||g?.game_time);
+ const place=manual?[g.venue,g.address]:[m.venue||g?.venue,m.address||(!m.locality?g?.address:null),m.locality];
+ const effectiveStatus=manual||g?.status==='confirmed'?g.status:st==='final'?'confirmed':'tbc';
+ const displayStatus=played?status(g):effectiveStatus==='played'?'<span class="done">GIOCATA</span>':status({status:effectiveStatus});
+ const day=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?'<span class="weekday">'+esc(df(date).toLocaleDateString('it-IT',{weekday:'long'}))+'</span>'+esc(df(date).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})):'—';
+ const round=String(m.round_label||g?.round_label||'').replace(/^Silver D\s*·\s*/i,'');
+ return '<tr class="'+(played?'played ':'')+(i===7?'return-start':'')+'">'+
+ '<td class="num">'+esc(m.fip_game_no||g?.fip_game_no||'—')+'</td>'+
+ '<td class="round">'+esc(round||'—')+'</td>'+
+ '<td class="date">'+day+'</td>'+
+ '<td class="time">'+esc(String(time||'—').slice(0,5))+'</td>'+
+ '<td class="status"><strong>'+(side==='home'?'Casa':side==='away'?'Trasferta':'—')+'</strong></td>'+
+ '<td class="game">'+esc(side==='home'?'MORBEGNO 70 – '+m.opponent:side==='away'?m.opponent+' – MORBEGNO 70':m.opponent)+'</td>'+
+ '<td class="place">'+place.filter(Boolean).map(esc).join('<br>')+'</td>'+
+ '<td class="result">'+(played?result({...g,home_away:side||g.home_away}):'—')+'</td>'+
+ '<td class="status">'+displayStatus+'</td></tr>';
+}
 async function loadSilverPdf(){
  try{
   const r=await fetch('./seconda-fase-fip.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const d=await r.json();if(d.schema_version!==1||d.season!=='2026/27'||!Array.isArray(d.calendar?.matches)||!Array.isArray(d.sources))throw Error('Schema non valido');
@@ -114,8 +150,12 @@ async function loadSilverPdf(){
   const caldoc=d.calendar_evidence?.kind==='user_document'&&d.calendar_evidence.label;
   const st=(valid||(d.calendar.status==='provisional'&&caldoc))&&['provisional','final'].includes(d.calendar.status)?d.calendar.status:'pending',matches=st==='pending'?[]:d.calendar.matches.filter(m=>m&&typeof m.opponent==='string'&&m.opponent.trim());
   const title=st==='final'?'Calendario definitivo FIP':st==='provisional'?'Calendario provvisorio FIP — soggetto a variazioni':'In attesa del calendario ufficiale FIP';
-  const rows=matches.map(m=>'<tr><td class="date">'+esc(/^\d{4}-\d{2}-\d{2}$/.test(m.date||'')?m.date.split('-').reverse().join('/'):m.date||'—')+'</td><td class="time">'+esc(m.time||'—')+'</td><td>'+esc(m.home_away||'—')+'</td><td class="game">'+esc(m.home_away==='Casa'?'MORBEGNO 70 – '+m.opponent:m.home_away==='Trasferta'?m.opponent+' – MORBEGNO 70':m.opponent)+'</td><td class="place">'+[m.venue,m.address,m.locality].filter(Boolean).map(esc).join('<br>')+'</td></tr>').join('');
-  $('#sheet').innerHTML='<div class="head"><div class="fip">UNDER 14 MASCHILE REGIONALE · SILVER D</div><h1>MORBEGNO 70 · ASM70 U14</h1><div class="sub">Stagione 2026/27 · Seconda fase</div></div><div class="notice">'+esc(title)+' · '+matches.length+' gare pubblicate su 14 previste.'+(caldoc&&st==='provisional'?'<br>'+esc(caldoc):'')+'</div>'+(matches.length?'<table><thead><tr><th>Data</th><th>Ora</th><th>Sede</th><th>Gara</th><th class="place">Campo / località</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="sub">Avversarie ufficiali (elenco non ordinato per giornate):</p><ul>'+((d.group?.opponents||[]).map(n=>'<li>'+esc(n)+'</li>').join(''))+'</ul><p class="sub">Non sono ancora disponibili date, orari e campi verificati.</p>')+'<div class="foot"><span>ASM70 U14 · Calendario genitori</span><span>Consultato: '+new Date().toLocaleDateString('it-IT')+'</span></div>';
+  let localGames=[],resultsError=false;
+  if(matches.length){try{localGames=await api('/games?select=fip_game_no,game_date,game_time,opponent,home_away,round_label,venue,address,score_us,score_them,status&season=eq.2026%2F27&fip_game_no=not.is.null&order=game_date.asc')}catch(e){resultsError=true;console.warn('Risultati Silver D non disponibili',e)}}
+  const rows=matches.map((m,i)=>silverRow(m,findSilverGame(m,localGames),st,i)).join('');
+  $('#sheet').classList.add('silver-sheet');
+  $('#sheet').innerHTML='<div class="head"><div class="fip">UNDER 14 MASCHILE REGIONALE · SILVER D</div><h1>MORBEGNO 70 · ASM70 U14</h1><div class="sub">Stagione 2026/27 · Seconda fase</div></div><div class="notice">'+esc(title)+' · '+matches.length+' gare pubblicate su 14 previste.'+(caldoc&&st==='provisional'?'<br>'+esc(caldoc):'')+(resultsError?'<br>Risultati temporaneamente non disponibili: ricarica la pagina.':'')+'</div>'+(matches.length?'<table class="silver-table"><thead><tr><th>N. gara</th><th>Giornata</th><th>Data</th><th>Ora</th><th>Sede</th><th>Gara</th><th class="place">Campo / località</th><th>Ris.</th><th>Stato</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="sub">Avversarie ufficiali (elenco non ordinato per giornate):</p><ul>'+((d.group?.opponents||[]).map(n=>'<li>'+esc(n)+'</li>').join(''))+'</ul><p class="sub">Non sono ancora disponibili date, orari e campi verificati.</p>')+'<div class="foot"><span>ASM70 U14 · Calendario genitori</span><span>Aggiornato: '+new Date().toLocaleDateString('it-IT')+'</span></div>';
+
  }catch(e){$('#sheet').innerHTML='<div class="loading">Impossibile caricare il calendario Silver D. Riprova.</div>'}
 }
 
