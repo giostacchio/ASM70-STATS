@@ -328,7 +328,8 @@ updateQualification();renderSummary();render();syncFromFipArchive();
   const confirmed=!!g&&!!(validStr(g.name)||validStr(g.code))&&Array.isArray(g.opponents)&&(sources.length>0||!!doc);
   if(Array.isArray(d.qualification_standings)&&!qualification.length)qualification=d.qualification_standings;
   const opponents=confirmed?g.opponents.filter(n=>validStr(n)):[];
-  const status=['provisional','final'].includes(cal.status)&&sources.length>0?cal.status:'pending';
+  const caldoc=d.calendar_evidence?.kind==='user_document'&&validStr(d.calendar_evidence.label)?d.calendar_evidence:null;
+  const status=['provisional','final'].includes(cal.status)&&(sources.length>0||(cal.status==='provisional'&&!!caldoc))?cal.status:'pending';
   const matches=status!=='pending'?cal.matches.filter(m=>m&&validStr(m.opponent)):[];
   const label=status==='final'?'Calendario definitivo ufficiale':status==='provisional'?'Calendario provvisorio ufficiale':confirmed?(sources.length?'Girone ufficiale pubblicato':'Girone confermato dal comunicato FIP ricevuto'):'In attesa dei dati ufficiali FIP';
   set('phase2-status',label);el('phase2-status').classList.toggle('good',status!=='pending'||confirmed);
@@ -344,9 +345,10 @@ updateQualification();renderSummary();render();syncFromFipArchive();
   }
   show('phase2-matches-wrap',matches.length>0);set('phase2-calendar-title',status==='final'?'Calendario definitivo':'Calendario provvisorio');
   const body=el('phase2-matches');body.replaceChildren();
-  matches.forEach(m=>{const t=previousStanding(m.opponent);fillRow(body,[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,t?t.posizione+'° · '+t.girone:'—',validStr(m.home_away)||'Da definire',[m.venue,m.locality].filter(validStr).join(' · ')||'Da definire'])});
-  show('phase2-sources-wrap',sources.length>0||!!doc);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
+  matches.forEach(m=>{const t=previousStanding(m.opponent);fillRow(body,[formatDate(m.date),validStr(m.time)||'Da definire',m.opponent,t?t.posizione+'° · '+t.girone:'—',validStr(m.home_away)||'Da definire',[m.venue,m.address,m.locality].filter(validStr).join(' · ')||'Da definire'])});
+  show('phase2-sources-wrap',sources.length>0||!!doc||!!caldoc);appendList('phase2-sources',sources,(li,s)=>{const a=document.createElement('a');a.href=sourceUrl(s.url);a.target='_blank';a.rel='noopener noreferrer';a.textContent=validStr(s.label)||'Fonte FIP';li.append(a);if(validStr(s.date))li.append(document.createTextNode(' · '+formatDate(s.date)))});
   if(doc){const li=document.createElement('li');li.textContent=doc.label+' — '+(validStr(doc.verification)||'Documento ricevuto');el('phase2-sources').append(li)}
+  if(caldoc){const li=document.createElement('li');li.textContent=caldoc.label+' — '+(validStr(caldoc.verification)||'Documento ricevuto');el('phase2-sources').append(li)}
   const timestamp=d.updated_at?new Date(d.updated_at):null;
   set('phase2-updated',timestamp&&Number.isFinite(timestamp.getTime())?'Dati aggiornati il '+timestamp.toLocaleString('it-IT',{dateStyle:'medium',timeStyle:'short'}):'Nessun dato ufficiale ancora caricato in questa sezione.');
  }
