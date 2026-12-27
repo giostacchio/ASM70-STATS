@@ -57,7 +57,7 @@ td.place{font-size:9px;line-height:1.35}
 <body>
 <div class="toolbar">
   <a href="./">← Calendario</a>
-  <a href="./calendario-pdf.html">Prima fase</a><a href="./calendario-pdf.html?fase=2">Silver D</a><button class="primary" id="printBtn">📄 Stampa / Salva PDF</button>
+  <a href="./calendario-pdf.html">Prima fase</a><a href="./calendario-pdf.html?fase=2">Silver D</a><button id="refreshBtn">↻ Aggiorna dati</button><button class="primary" id="printBtn">📄 Stampa / Salva PDF</button>
 </div>
 <main class="sheet" id="sheet"><div class="loading">Caricamento calendario…</div></main>
 <script>
@@ -113,7 +113,7 @@ async function load(){
     let s=settings[0]||{season:'2026/27'};
     let season=encodeURIComponent(s.season||'2026/27');
     let games=await api('/games?select=*&season=eq.'+season+'&fip_game_no=not.is.null&order=game_date.asc,game_time.asc');
-    render(s,(games||[]).filter(g=>!String(g.round_label||'').includes('Silver D')));
+    render(s,(games||[]).filter(g=>!String(g.round_label||'').includes('Silver D')));return true;
   }catch(e){
     console.error(e);$('#sheet').innerHTML='<div class="loading">Errore nel caricamento del calendario.</div>';
   }
@@ -121,24 +121,23 @@ async function load(){
 
 const normTeam=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function silverSide(m){const s=String(m.home_away||'').toLowerCase();return s==='casa'||s==='home'?'home':s==='trasferta'||s==='away'?'away':null}
-function findSilverGame(m,games){const side=silverSide(m);return games.find(g=>m.fip_game_no&&g.fip_game_no&&String(g.fip_game_no)===String(m.fip_game_no))||games.find(g=>String(g.round_label||'').includes('Silver D')&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)||games.find(g=>g.game_date===m.date&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)}
+function findSilverGame(m,games){const side=silverSide(m),compatible=g=>!m.fip_game_no||!g.fip_game_no;return games.find(g=>m.fip_game_no&&g.fip_game_no&&String(g.fip_game_no)===String(m.fip_game_no))||games.find(g=>compatible(g)&&String(g.round_label||'').includes('Silver D')&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)||games.find(g=>compatible(g)&&g.game_date===m.date&&normTeam(g.opponent)===normTeam(m.opponent)&&g.home_away===side)}
 function silverRow(m,g,st,i){
- const side=silverSide(m),played=g?.score_us!=null&&g?.score_them!=null;
- const manual=g&&['played','cancelled','postponed'].includes(g.status);
- const date=manual?(g.game_date||m.date):(m.date||g?.game_date);
- const time=manual?(g.game_time||m.time):(m.time||g?.game_time);
- const place=manual?[g.venue,g.address]:[m.venue||g?.venue,m.address||(!m.locality?g?.address:null),m.locality];
- const effectiveStatus=manual||g?.status==='confirmed'?g.status:st==='final'?'confirmed':'tbc';
+ const side=g?g.home_away:silverSide(m),opponent=g?g.opponent:m.opponent,played=g?.score_us!=null&&g?.score_them!=null;
+ const date=g?g.game_date:m.date;
+ const time=g?g.game_time:m.time;
+ const place=g?[g.venue,g.address]:[m.venue,m.address,m.locality];
+ const effectiveStatus=g?g.status:st==='final'?'confirmed':'tbc';
  const displayStatus=played?status(g):effectiveStatus==='played'?'<span class="done">GIOCATA</span>':status({status:effectiveStatus});
  const day=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?'<span class="weekday">'+esc(df(date).toLocaleDateString('it-IT',{weekday:'long'}))+'</span>'+esc(df(date).toLocaleDateString('it-IT',{day:'2-digit',month:'2-digit',year:'numeric'})):'—';
- const round=String(m.round_label||g?.round_label||'').replace(/^Silver D\s*·\s*/i,'');
+ const round=String(g?.round_label||m.round_label||'').replace(/^Silver D\s*·\s*/i,'');
  return '<tr class="'+(played?'played ':'')+(i===7?'return-start':'')+'">'+
  '<td class="num">'+esc(m.fip_game_no||g?.fip_game_no||'—')+'</td>'+
  '<td class="round">'+esc(round||'—')+'</td>'+
  '<td class="date">'+day+'</td>'+
  '<td class="time">'+esc(String(time||'—').slice(0,5))+'</td>'+
  '<td class="status"><strong>'+(side==='home'?'Casa':side==='away'?'Trasferta':'—')+'</strong></td>'+
- '<td class="game">'+esc(side==='home'?'MORBEGNO 70 – '+m.opponent:side==='away'?m.opponent+' – MORBEGNO 70':m.opponent)+'</td>'+
+ '<td class="game">'+esc(side==='home'?'MORBEGNO 70 – '+opponent:side==='away'?opponent+' – MORBEGNO 70':opponent)+'</td>'+
  '<td class="place">'+place.filter(Boolean).map(esc).join('<br>')+'</td>'+
  '<td class="result">'+(played?result({...g,home_away:side||g.home_away}):'—')+'</td>'+
  '<td class="status">'+displayStatus+'</td></tr>';
@@ -151,16 +150,19 @@ async function loadSilverPdf(){
   const st=(valid||(d.calendar.status==='provisional'&&caldoc))&&['provisional','final'].includes(d.calendar.status)?d.calendar.status:'pending',matches=st==='pending'?[]:d.calendar.matches.filter(m=>m&&typeof m.opponent==='string'&&m.opponent.trim());
   const title=st==='final'?'Calendario definitivo FIP':st==='provisional'?'Calendario provvisorio FIP — soggetto a variazioni':'In attesa del calendario ufficiale FIP';
   let localGames=[],resultsError=false;
-  if(matches.length){try{localGames=await api('/games?select=fip_game_no,game_date,game_time,opponent,home_away,round_label,venue,address,score_us,score_them,status&season=eq.2026%2F27&fip_game_no=not.is.null&order=game_date.asc')}catch(e){resultsError=true;console.warn('Risultati Silver D non disponibili',e)}}
+  if(matches.length){try{localGames=await api('/games?select=fip_game_no,game_date,game_time,opponent,home_away,round_label,venue,address,score_us,score_them,status&season=eq.2026%2F27&fip_game_no=not.is.null&order=game_date.asc')}catch(e){resultsError=true;console.warn('Calendario ASM70 non disponibile',e)}}
   const rows=matches.map((m,i)=>silverRow(m,findSilverGame(m,localGames),st,i)).join('');
   $('#sheet').classList.add('silver-sheet');
-  $('#sheet').innerHTML='<div class="head"><div class="fip">UNDER 14 MASCHILE REGIONALE · SILVER D</div><h1>MORBEGNO 70 · ASM70 U14</h1><div class="sub">Stagione 2026/27 · Seconda fase</div></div><div class="notice">'+esc(title)+' · '+matches.length+' gare pubblicate su 14 previste.'+(caldoc&&st==='provisional'?'<br>'+esc(caldoc):'')+(resultsError?'<br>Risultati temporaneamente non disponibili: ricarica la pagina.':'')+'</div>'+(matches.length?'<table class="silver-table"><thead><tr><th>N. gara</th><th>Giornata</th><th>Data</th><th>Ora</th><th>Sede</th><th>Gara</th><th class="place">Campo / località</th><th>Ris.</th><th>Stato</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="sub">Avversarie ufficiali (elenco non ordinato per giornate):</p><ul>'+((d.group?.opponents||[]).map(n=>'<li>'+esc(n)+'</li>').join(''))+'</ul><p class="sub">Non sono ancora disponibili date, orari e campi verificati.</p>')+'<div class="foot"><span>ASM70 U14 · Calendario genitori</span><span>Aggiornato: '+new Date().toLocaleDateString('it-IT')+'</span></div>';
+  $('#sheet').innerHTML='<div class="head"><div class="fip">UNDER 14 MASCHILE REGIONALE · SILVER D</div><h1>MORBEGNO 70 · ASM70 U14</h1><div class="sub">Stagione 2026/27 · Seconda fase</div></div><div class="notice">'+esc(title)+' · '+matches.length+' gare pubblicate su 14 previste.'+(resultsError?'':'<br>Calendario ASM70 aggiornato con le modifiche salvate in Admin.')+(caldoc&&st==='provisional'?'<br>'+esc(caldoc):'')+(resultsError?'<br>ATTENZIONE: database ASM70 non disponibile. Sono visibili solo i dati FIP originali, non le modifiche e i risultati. Ricarica prima di stampare.':'')+'</div>'+(matches.length?'<table class="silver-table"><thead><tr><th>N. gara</th><th>Giornata</th><th>Data</th><th>Ora</th><th>Sede</th><th>Gara</th><th class="place">Campo / località</th><th>Ris.</th><th>Stato</th></tr></thead><tbody>'+rows+'</tbody></table>':'<p class="sub">Avversarie ufficiali (elenco non ordinato per giornate):</p><ul>'+((d.group?.opponents||[]).map(n=>'<li>'+esc(n)+'</li>').join(''))+'</ul><p class="sub">Non sono ancora disponibili date, orari e campi verificati.</p>')+'<div class="foot"><span>ASM70 U14 · Calendario genitori</span><span>Aggiornato: '+new Date().toLocaleDateString('it-IT')+'</span></div>';
 
- }catch(e){$('#sheet').innerHTML='<div class="loading">Impossibile caricare il calendario Silver D. Riprova.</div>'}
+  return !resultsError;
+ }catch(e){$('#sheet').innerHTML='<div class="loading">Impossibile caricare il calendario Silver D. Riprova.</div>';return false}
 }
 
-$('#printBtn').onclick=()=>window.print();
-if(new URLSearchParams(location.search).get('fase')==='2')loadSilverPdf();else load();
+const refreshCalendar=()=>new URLSearchParams(location.search).get('fase')==='2'?loadSilverPdf():load();
+let refreshing=null;
+async function refreshNow(print=false){if(refreshing)return;$('#printBtn').disabled=true;$('#refreshBtn').disabled=true;$('#refreshBtn').textContent='Aggiornamento…';try{refreshing=refreshCalendar();const ok=await refreshing;if(print&&ok)window.print();else if(print&&!ok)alert('Impossibile verificare il calendario aggiornato. Riprova prima di stampare.')}finally{refreshing=null;$('#printBtn').disabled=false;$('#refreshBtn').disabled=false;$('#refreshBtn').textContent='↻ Aggiorna dati'}}
+$('#printBtn').onclick=()=>refreshNow(true);$('#refreshBtn').onclick=()=>refreshNow();refreshNow();
 </script>
 </body>
 </html>
